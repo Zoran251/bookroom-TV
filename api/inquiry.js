@@ -1,5 +1,31 @@
 import { handleInquiryRequest } from '../lib/inquiry.js';
 
+async function readRequestBody(req) {
+  if (req.body !== undefined && req.body !== null) {
+    return req.body;
+  }
+
+  if (typeof req[Symbol.asyncIterator] !== 'function') {
+    return {};
+  }
+
+  const chunks = [];
+  let totalBytes = 0;
+  const maxBytes = 256 * 1024;
+
+  for await (const chunk of req) {
+    const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    totalBytes += buf.length;
+    if (totalBytes > maxBytes) {
+      return null;
+    }
+    chunks.push(buf);
+  }
+
+  if (chunks.length === 0) return {};
+  return Buffer.concat(chunks).toString('utf8');
+}
+
 export default async function handler(req, res) {
   if (req.method === 'OPTIONS') {
     return res.status(204).end();
@@ -10,6 +36,11 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, error: 'Method Not Allowed' });
   }
 
-  const result = await handleInquiryRequest(req.body);
+  const rawBody = await readRequestBody(req);
+  if (rawBody === null) {
+    return res.status(413).json({ ok: false, error: 'Zahtjev je prevelik.' });
+  }
+
+  const result = await handleInquiryRequest(rawBody);
   return res.status(result.status).json(result.body);
 }

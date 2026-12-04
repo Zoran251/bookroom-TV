@@ -1818,7 +1818,9 @@ export async function submitDemoInquiry({
 
   let telegramSent = false
   let telegramConfigured = false
+  let telegramReason = ''
   let apiError = null
+  let validationError = null
 
   if (typeof fetch === 'function') {
     try {
@@ -1839,25 +1841,45 @@ export async function submitDemoInquiry({
       })
       const payload = await response.json().catch(() => null)
       if (!response.ok) {
-        apiError = payload?.error || 'Slanje obavještenja nije uspjelo.'
+        if (response.status === 404) {
+          apiError = 'API ruta /api/inquiry nije pronađena na ovom serveru (uradite push/redeploy na Vercel).'
+          telegramReason = 'route_not_found'
+        } else {
+          apiError = payload?.error || `Telegram API greška (HTTP ${response.status}).`
+          telegramReason = payload?.reason || 'telegram_error'
+        }
         if (response.status === 400) {
-          throw new Error(apiError)
+          validationError = apiError
+        } else {
+          console.warn('[Bookroom Inquiry] Telegram notification failed:', response.status, apiError)
         }
       } else {
         telegramSent = Boolean(payload?.telegramSent)
         telegramConfigured = Boolean(payload?.configured)
+        telegramReason = payload?.reason || ''
       }
     } catch (error) {
-      if (error instanceof Error && storedIn !== 'supabase' && error.message) {
-        apiError = error.message
-      }
+      apiError = error instanceof Error && error.message
+        ? error.message
+        : 'Veza sa serverom nije uspjela.'
+      telegramReason = 'network_error'
     }
+  }
+
+  if (validationError) {
+    throw new Error(validationError)
   }
 
   if (apiError && storedIn !== 'supabase') {
     throw new Error(apiError)
   }
 
-  return { storedIn, telegramSent, telegramConfigured }
+  return {
+    storedIn,
+    telegramSent,
+    telegramConfigured,
+    telegramReason,
+    telegramError: apiError,
+  }
 }
 

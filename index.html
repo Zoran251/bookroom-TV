@@ -811,6 +811,7 @@
       }
 
       .form-status.ok { color: var(--teal); }
+      .form-status.warn { color: var(--gold-bright); }
       .form-status.err { color: var(--danger); }
 
       /* Quiet Footer */
@@ -1369,7 +1370,7 @@
         submitBtn.disabled = true;
         submitBtn.textContent = activeMode === 'question' ? 'Slanje pitanja…' : 'Slanje upita…';
         try {
-          await submitDemoInquiry({
+          const result = await submitDemoInquiry({
             fullName,
             hotelName,
             email,
@@ -1379,12 +1380,24 @@
             source: activeSource,
           });
           form.reset();
-          setFormStatus(
-            activeMode === 'question'
-              ? 'Hvala! Vaše pitanje je uspješno poslano — odgovorićemo vam uskoro.'
-              : 'Hvala! Vaš zahtjev za prezentaciju je uspješno zaprimljen.',
-            'ok',
-          );
+          if (result?.telegramSent) {
+            setFormStatus(
+              activeMode === 'question'
+                ? 'Hvala! Vaše pitanje je uspješno poslano — odgovorićemo vam uskoro.'
+                : 'Hvala! Vaš zahtjev za prezentaciju je uspješno zaprimljen.',
+              'ok',
+            );
+          } else if (result?.telegramError) {
+            setFormStatus(
+              `Upit je sačuvan u bazi, ali Telegram obavještenje nije poslano: ${result.telegramError}`,
+              'warn',
+            );
+          } else {
+            setFormStatus(
+              'Upit je sačuvan u bazi, ali Telegram obavještenje nije aktivno na ovom serveru (provjerite da su varijable dodate i urađen Redeploy na Vercelu).',
+              'warn',
+            );
+          }
         } catch (error) {
           setFormStatus(error?.message || 'Došlo je do greške prilikom slanja upita.', 'err');
         } finally {
