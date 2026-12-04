@@ -709,6 +709,56 @@
         border: 1px solid var(--border);
         border-radius: var(--radius);
         padding: 28px;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .inquiry-form.is-highlighted {
+        border-color: var(--border-strong);
+        box-shadow: 0 0 0 3px rgba(201, 164, 105, 0.14);
+      }
+
+      .inquiry-mode-group {
+        margin-bottom: 18px;
+      }
+
+      .inquiry-mode-label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+
+      .inquiry-mode-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .inquiry-mode-btn {
+        appearance: none;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 11px 12px;
+        color: var(--muted);
+        font-family: inherit;
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+        transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+      }
+
+      .inquiry-mode-btn:hover {
+        color: var(--text);
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+
+      .inquiry-mode-btn.is-active {
+        background: rgba(201, 164, 105, 0.14);
+        border-color: var(--border-strong);
+        color: var(--gold-bright);
       }
 
       .form-row {
@@ -831,7 +881,7 @@
           <a href="#personalizacija">Personalizacija</a>
           <a href="/paneli.html">Paneli</a>
         </nav>
-        <a class="cta-nav" href="#kontakt">Zatraži prezentaciju</a>
+        <a class="cta-nav" href="#kontakt" data-inquiry-type="presentation" data-inquiry-source="topbar_cta">Zatraži prezentaciju</a>
       </div>
     </header>
 
@@ -847,7 +897,7 @@
               datume boravka i kompletnu ponudu hotela na jeziku gosta.
             </p>
             <div class="hero-actions">
-              <a class="btn-primary" href="#kontakt">Zatraži prezentaciju</a>
+              <a class="btn-primary" href="#kontakt" data-inquiry-type="presentation" data-inquiry-source="hero_cta">Zatraži prezentaciju</a>
               <a class="link-quiet" href="#demo-prikaz">Pogledaj demo prikaz →</a>
             </div>
             <div class="hero-highlights">
@@ -1111,13 +1161,13 @@
       <section class="section" id="kontakt">
         <div class="wrap contact-grid">
           <div>
-            <div class="kicker">Zatražite prezentaciju</div>
+            <div class="kicker">Prezentacija i kontakt</div>
             <h2 style="font-family:'Fraunces', serif; font-size:clamp(1.7rem, 2.8vw, 2.35rem); font-weight:500; line-height:1.18; text-wrap:balance; margin-bottom:14px;">
               Uvedite Bookroom TV u svoj hotel
             </h2>
             <p style="color:var(--muted); font-size:0.96rem;">
-              Ostavite osnovne podatke o vašem hotelu. Pripremićemo kratku prezentaciju sistema
-              i pokazati kako rezervacije i personalizacija soba rade na vašim televizorima.
+              Ostavite podatke o vašem hotelu i odaberite želite li prezentaciju sistema uživo ili imate
+              direktno pitanje — vaš upit odmah stiže našem timu radi brzog odgovora.
             </p>
 
             <div class="contact-points">
@@ -1126,8 +1176,8 @@
                 Demonstracija unosa gosta na recepciji i trenutne promjene na TV ekranu u sobi.
               </div>
               <div class="contact-point">
-                <strong>Prilagođeno vašem brendu</strong>
-                Prikaz naziva hotela, pozdravne poruke, restorana, wellnessa i TV kanala.
+                <strong>Brzi odgovori na sva pitanja</strong>
+                Cijene po sobi, podrška za Android TV uređaje, prilagodba jezika i brenda hotela.
               </div>
               <div class="contact-point">
                 <strong>Jednostavno uvođenje po sobama</strong>
@@ -1137,6 +1187,28 @@
           </div>
 
           <form class="inquiry-form" id="inquiryForm" novalidate>
+            <div class="inquiry-mode-group">
+              <span class="inquiry-mode-label">Vrsta upita</span>
+              <div class="inquiry-mode-tabs" role="tablist" aria-label="Odaberite vrstu upita">
+                <button
+                  type="button"
+                  class="inquiry-mode-btn is-active"
+                  data-mode-btn="presentation"
+                  aria-pressed="true"
+                >
+                  Zatraži prezentaciju
+                </button>
+                <button
+                  type="button"
+                  class="inquiry-mode-btn"
+                  data-mode-btn="question"
+                  aria-pressed="false"
+                >
+                  Postavi pitanje / Kontakt
+                </button>
+              </div>
+            </div>
+
             <div class="form-row">
               <div class="field">
                 <label for="inqName">Ime i prezime *</label>
@@ -1160,7 +1232,7 @@
             </div>
 
             <div class="field">
-              <label for="inqMessage">Poruka ili napomena</label>
+              <label for="inqMessage" id="inqMessageLabel">Poruka ili termin (opcionalno)</label>
               <textarea id="inqMessage" name="message" maxlength="1800" placeholder="Napišite kada vam odgovara prezentacija ili koje TV uređaje koristite..."></textarea>
             </div>
 
@@ -1180,7 +1252,7 @@
           <a href="#o-sistemu">O sistemu</a>
           <a href="#demo-prikaz">Demo prikaz</a>
           <a href="#personalizacija">Personalizacija</a>
-          <a href="#kontakt">Kontakt</a>
+          <a href="#kontakt" data-inquiry-type="question" data-inquiry-source="footer_contact">Kontakt</a>
           <a href="/paneli.html">Admin i TV paneli</a>
         </div>
         <div class="footer-copy">© 2026 Bookroom TV</div>
@@ -1193,11 +1265,75 @@
       const form = document.getElementById('inquiryForm');
       const statusEl = document.getElementById('inquiryStatus');
       const submitBtn = document.getElementById('inquirySubmit');
+      const messageLabel = document.getElementById('inqMessageLabel');
+      const messageInput = document.getElementById('inqMessage');
+      const modeButtons = Array.from(document.querySelectorAll('[data-mode-btn]'));
+      const ctaLinks = Array.from(document.querySelectorAll('[data-inquiry-type]'));
+
+      let activeMode = 'presentation';
+      let activeSource = 'form';
+      let highlightTimer = null;
 
       function setFormStatus(text, kind) {
         statusEl.textContent = text;
         statusEl.className = `form-status${kind ? ` ${kind}` : ''}`;
       }
+
+      function applyInquiryMode(mode, source = 'form') {
+        activeMode = mode === 'question' ? 'question' : 'presentation';
+        if (source) activeSource = source;
+
+        modeButtons.forEach((btn) => {
+          const isMatch = btn.dataset.modeBtn === activeMode;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        });
+
+        if (activeMode === 'question') {
+          messageLabel.textContent = 'Vaše pitanje ili poruka *';
+          messageInput.placeholder = 'Napišite vaše pitanje (cijena, podrška za TV uređaje, integracija...)';
+          submitBtn.textContent = 'Pošalji pitanje';
+        } else {
+          messageLabel.textContent = 'Poruka ili termin (opcionalno)';
+          messageInput.placeholder = 'Napišite kada vam odgovara prezentacija ili koje TV uređaje koristite...';
+          submitBtn.textContent = 'Pošalji upit za prezentaciju';
+        }
+      }
+
+      modeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setFormStatus('', '');
+          applyInquiryMode(btn.dataset.modeBtn, 'mode_toggle');
+        });
+      });
+
+      ctaLinks.forEach((link) => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          const mode = link.dataset.inquiryType || 'presentation';
+          const source = link.dataset.inquirySource || 'cta';
+          applyInquiryMode(mode, source);
+          setFormStatus('', '');
+
+          const section = document.getElementById('kontakt');
+          if (section) {
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+
+          form.classList.add('is-highlighted');
+          if (highlightTimer) clearTimeout(highlightTimer);
+          highlightTimer = setTimeout(() => {
+            form.classList.remove('is-highlighted');
+          }, 1500);
+
+          const nameInput = document.getElementById('inqName');
+          if (nameInput) {
+            setTimeout(() => {
+              nameInput.focus({ preventScroll: true });
+            }, 350);
+          }
+        });
+      });
 
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
@@ -1207,7 +1343,7 @@
         const hotelName = document.getElementById('inqHotel').value.trim();
         const email = document.getElementById('inqEmail').value.trim();
         const roomsOrPhone = document.getElementById('inqRooms').value.trim();
-        const message = document.getElementById('inqMessage').value.trim();
+        const message = messageInput.value.trim();
 
         if (fullName.length < 2) {
           setFormStatus('Unesite ime i prezime (najmanje 2 znaka).', 'err');
@@ -1224,18 +1360,36 @@
           document.getElementById('inqEmail').focus();
           return;
         }
+        if (activeMode === 'question' && message.length < 3) {
+          setFormStatus('Unesite vaše pitanje ili poruku.', 'err');
+          messageInput.focus();
+          return;
+        }
 
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Slanje upita…';
+        submitBtn.textContent = activeMode === 'question' ? 'Slanje pitanja…' : 'Slanje upita…';
         try {
-          await submitDemoInquiry({ fullName, hotelName, email, roomsOrPhone, message });
+          await submitDemoInquiry({
+            fullName,
+            hotelName,
+            email,
+            roomsOrPhone,
+            message,
+            inquiryType: activeMode,
+            source: activeSource,
+          });
           form.reset();
-          setFormStatus('Hvala! Vaš upit za prezentaciju je uspješno zaprimljen.', 'ok');
+          setFormStatus(
+            activeMode === 'question'
+              ? 'Hvala! Vaše pitanje je uspješno poslano — odgovorićemo vam uskoro.'
+              : 'Hvala! Vaš zahtjev za prezentaciju je uspješno zaprimljen.',
+            'ok',
+          );
         } catch (error) {
           setFormStatus(error?.message || 'Došlo je do greške prilikom slanja upita.', 'err');
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Pošalji upit za prezentaciju';
+          applyInquiryMode(activeMode, activeSource);
         }
       });
     </script>
