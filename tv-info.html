@@ -307,10 +307,12 @@
       .entry-media img { min-height: 200px; max-height: 320px; }
     }
     @media (max-width: 640px) {
-      .topbar { padding: 14px 16px; }
+      .topbar { padding: 14px 16px; flex-wrap: wrap; gap: 10px; }
+      .back-btn { min-height: 44px; padding: 10px 14px; }
       .page-wrap { padding: 20px 14px 32px; }
       .hero { padding: 22px 18px; border-radius: 18px; }
       .entry-body { padding: 18px; }
+      .simple-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>

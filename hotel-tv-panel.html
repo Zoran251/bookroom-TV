@@ -636,21 +636,38 @@
     .info-article-gallery{ position:static; }
   }
   @media(max-width:600px){
-    .info-page{ padding:0 16px 22px; }
-    .info-page-header{ min-height:52px; margin-bottom:10px; }
-    .info-page-title{ font-size:30px; }
-    .info-article-title{ font-size:30px; }
-    .info-article-body{ font-size:16px; }
-    .info-header-status{ gap:10px; }
-    .info-header-guest{ gap:5px; font-size:11px; }
+    .info-page{ padding:0 14px 26px; }
+    .info-page-header{
+      flex-wrap:wrap;
+      gap:8px 12px;
+      min-height:48px;
+      padding:8px 0;
+      margin-bottom:10px;
+    }
+    .info-back{ min-height:44px; padding:8px 10px 8px 4px; }
+    .info-page-title{ font-size:28px; margin:6px 0 18px; }
+    .info-article-title{ font-size:28px; }
+    .info-article-body{ font-size:15.5px; }
+    .info-header-status{
+      width:100%;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      gap:8px 12px;
+    }
+    .info-header-guest{ gap:6px; font-size:13px; }
     .info-header-guest svg{ display:none; }
-    .info-header-room{ padding:2px 6px; font-size:10px; }
-    .info-header-time strong{ font-size:14px; }
-    .info-article-image-wrap{ height:clamp(220px,42vh,420px); }
-    .radio-player-station{ grid-template-columns:88px minmax(0,1fr); gap:16px; }
-    .radio-player-controls{ gap:9px; }
-    .radio-control-button{ min-width:96px; min-height:48px; padding:8px 12px; font-size:14px; }
-    .radio-volume{ width:100px; }
+    .info-header-room{ padding:3px 8px; font-size:11px; }
+    .info-header-time strong{ font-size:15px; }
+    .info-article-image-wrap{ height:clamp(200px,38vh,360px); }
+    .info-article-aside{ padding:16px; }
+    .radio-player{ padding:20px 16px; border-radius:16px; }
+    .radio-player-station{ grid-template-columns:1fr; gap:14px; text-align:center; }
+    .radio-player-art{ width:112px; margin:0 auto; }
+    .radio-player-title{ font-size:28px; }
+    .radio-player-controls{ gap:9px; justify-content:center; }
+    .radio-control-button{ flex:1 1 120px; min-width:96px; min-height:46px; padding:8px 12px; font-size:14px; }
+    .radio-volume-group{ width:100%; justify-content:center; min-height:44px; }
+    .radio-volume{ flex:1; max-width:200px; }
   }
 
   footer.hint{
@@ -996,23 +1013,65 @@
     box-shadow:0 0 24px rgba(212,175,55,0.24);
   }
 
-  @media(max-aspect-ratio:4/3){
-    html,body{ height:auto; min-height:100%; overflow:auto; }
+  @media(max-aspect-ratio:4/3), (max-width:760px){
+    html,body{ height:auto; min-height:100%; overflow-x:hidden; overflow-y:auto; }
     .tv-frame{ height:auto; min-height:100vh; }
     .screen{
       height:auto;
       min-height:100vh;
       min-height:100dvh;
-      grid-template-rows:auto minmax(170px,24vh) auto;
+      grid-template-rows:auto auto auto;
+      align-content:start;
+      gap:16px;
       overflow:visible;
-      padding:24px;
+      padding:20px 16px 28px;
     }
-    .header{ grid-template-columns:1fr auto; gap:16px; }
+    .header{ grid-template-columns:minmax(0,1fr) auto; gap:10px 14px; align-items:start; }
+    .header-actions{ grid-column:2; grid-row:1; }
     .header-center{ grid-column:1 / -1; grid-row:2; justify-content:flex-start; }
-    .header-time{ grid-column:2; grid-row:1; }
-    .grid{ grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:none; grid-auto-rows:minmax(190px,32vh); }
-    .tile-label,.tile.marketing-panel h3{ font-size:clamp(18px,4vw,25px); }
-    .tile.marketing-panel p{ font-size:14px; }
+    .guest-info{ flex-wrap:wrap; gap:8px; font-size:15px; }
+    .room-pill{ font-size:12px; padding:4px 10px; min-height:30px; display:inline-flex; align-items:center; }
+    .welcome-hero{ padding:20px 18px; min-height:132px; }
+    .welcome-copy{ max-width:100%; }
+    .welcome-hero .welcome{ font-size:clamp(22px,6vw,32px); line-height:1.16; }
+    .welcome-message{ font-size:14px; line-height:1.45; margin-top:8px; }
+    .grid{
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      grid-template-rows:none;
+      grid-auto-rows:minmax(112px,auto);
+      gap:10px;
+    }
+    .g-hotel,.g-restaurant,.g-wellness,.g-sport,.g-nearby,.g-tv,.g-radio{
+      grid-column:auto;
+      grid-row:auto;
+    }
+    .g-marketing{
+      grid-column:1 / -1;
+      grid-row:auto;
+    }
+    .tile{
+      min-height:112px;
+      padding:14px;
+      border-radius:14px;
+    }
+    .tile[data-info="tv"],
+    .tile[data-info="radio"]{
+      min-height:100px;
+      padding:12px;
+    }
+    .tile-label,
+    .tile.marketing-panel .marketing-label,
+    .tile[data-info="tv"] .tile-label,
+    .tile[data-info="radio"] .tile-label{
+      font-size:15px;
+      line-height:1.22;
+    }
+    .tile.marketing-panel .marketing-inner{
+      min-height:126px;
+      padding:16px 14px;
+    }
+    .tile.marketing-panel h3{ font-size:16px; white-space:normal; }
+    .tile.marketing-panel p{ font-size:13px; }
   }
   @media(prefers-reduced-motion:reduce){
     *,*::before,*::after{ scroll-behavior:auto !important; transition-duration:0.01ms !important; }
@@ -1168,8 +1227,29 @@
   }
   @media(max-width:560px){
     .header-actions{ flex-direction:column-reverse; align-items:flex-end; gap:6px; }
-    .tv-lang-switch button{ min-width:32px; min-height:30px; padding:0 7px; font-size:11px; }
-    .info-header-status .tv-lang-switch{ display:none; }
+    .tv-lang-switch button{ min-width:34px; min-height:34px; padding:0 8px; font-size:11.5px; }
+    .language-intro-screen{ padding:24px 16px; align-items:flex-start; }
+    .language-intro-heading{ font-size:24px; }
+    .language-intro-card{ min-height:100px; padding:16px 14px; gap:10px; }
+    .language-intro-name{ font-size:20px; }
+    .web-pairing-modal{ padding:16px; }
+    .web-pairing-card{ padding:22px 18px; }
+    .web-pairing-card h2{ font-size:22px; }
+    .web-pairing-actions .btn-pow{ flex:1 1 140px; min-height:44px; }
+  }
+  @media(max-width:460px){
+    .header{ grid-template-columns:1fr; gap:10px; }
+    .header-actions{
+      grid-column:1;
+      grid-row:2;
+      width:100%;
+      flex-direction:row;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .header-center{ grid-row:3; }
+    .header-time strong{ font-size:18px; }
+    .header-time span{ font-size:11px; }
   }
   .room-pill:empty{ display:none; }
   .room-pill.clickable-pair{ cursor:pointer; }
