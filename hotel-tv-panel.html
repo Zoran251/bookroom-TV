@@ -544,15 +544,19 @@
   .info-page.radio-view{
     overflow:hidden;
     background:
-      radial-gradient(ellipse 920px 520px at 50% 42%,rgba(212,175,55,.11),transparent 62%),
-      radial-gradient(ellipse 1100px 640px at 50% 0%,rgba(22,52,88,.48),transparent 68%),
-      linear-gradient(180deg,#060d18 0%,#040811 100%);
+      radial-gradient(ellipse 920px 540px at 50% 52%,rgba(166,114,24,.18),transparent 70%),
+      radial-gradient(circle at 18% 72%,rgba(130,88,18,.14),transparent 48%),
+      linear-gradient(180deg,#0c0b09 0%,#060605 100%);
   }
   .info-page.radio-view .info-page-shell{
     display:flex;
     flex-direction:column;
     height:100%;
     min-height:0;
+  }
+  .info-page.radio-view .info-page-header{
+    position:relative;
+    z-index:2;
   }
   .info-page.radio-view .info-category-label,
   .info-page.radio-view .info-page-title{ display:none; }
@@ -564,91 +568,181 @@
     justify-content:center;
   }
   .radio-player{
-    width:min(1440px,100%);
+    position:relative;
+    width:min(1620px,100%);
     height:100%;
-    max-height:860px;
+    max-height:940px;
     margin:0 auto;
-    padding:clamp(4px,1vh,12px) 0 clamp(8px,1.5vh,18px);
+    padding:0 0 clamp(6px,1vh,14px);
     display:grid;
-    grid-template-rows:auto minmax(270px,1fr) auto;
+    grid-template-rows:auto minmax(420px,1fr) auto;
     align-items:center;
-    gap:clamp(10px,1.8vh,20px);
+    justify-items:center;
+    gap:clamp(8px,1.4vh,16px);
+  }
+  .radio-ambient-bokeh{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:0;
+    overflow:hidden;
+  }
+  .radio-bokeh-orb{
+    position:absolute;
+    border-radius:50%;
+    pointer-events:none;
+  }
+  .radio-bokeh-orb.orb-1{
+    width:clamp(260px,28vw,460px);
+    height:clamp(260px,28vw,460px);
+    top:-4%;
+    right:14%;
+    background:radial-gradient(circle at 40% 45%,rgba(196,138,38,.48) 0%,rgba(154,104,22,.28) 58%,rgba(120,78,14,0) 76%);
+  }
+  .radio-bokeh-orb.orb-2{
+    width:clamp(220px,24vw,380px);
+    height:clamp(220px,24vw,380px);
+    bottom:6%;
+    left:16%;
+    background:radial-gradient(circle at 55% 45%,rgba(182,126,30,.44) 0%,rgba(136,90,18,.24) 56%,rgba(100,66,12,0) 76%);
+  }
+  .radio-bokeh-orb.orb-3{
+    width:clamp(210px,22vw,340px);
+    height:clamp(210px,22vw,340px);
+    bottom:-6%;
+    right:18%;
+    background:radial-gradient(circle at 50% 50%,rgba(176,122,30,.42) 0%,rgba(130,86,18,.22) 56%,rgba(90,58,10,0) 76%);
+  }
+  .radio-bokeh-orb.orb-4{
+    width:clamp(280px,32vw,520px);
+    height:clamp(280px,32vw,520px);
+    top:30%;
+    left:50%;
+    transform:translateX(-50%);
+    background:radial-gradient(circle,rgba(208,150,44,.22) 0%,rgba(150,102,22,.08) 56%,transparent 76%);
+  }
+
+  .radio-stage-header,
+  .radio-carousel-area,
+  .radio-bottom-hint{
+    position:relative;
+    z-index:2;
   }
   .radio-stage-header{
+    width:100%;
     display:flex;
-    align-items:baseline;
+    align-items:center;
     justify-content:space-between;
     gap:16px;
-    padding:0 4px;
+    padding:0 6px;
   }
   .radio-stage-title-wrap{
     display:flex;
-    align-items:baseline;
-    gap:12px;
+    align-items:center;
+    gap:10px;
     min-width:0;
   }
   .radio-stage-kicker{
     margin:0;
-    color:var(--accent-gold);
-    font-size:clamp(12px,.95vw,15px);
+    color:#e4be64;
+    font-size:clamp(12px,.92vw,15px);
     font-weight:700;
-    letter-spacing:.1em;
+    letter-spacing:.12em;
     text-transform:uppercase;
   }
   .radio-stage-counter{
-    color:var(--text-muted);
-    font-size:clamp(13px,1vw,16px);
+    color:#b5ab99;
+    font-size:clamp(13px,.98vw,16px);
     font-variant-numeric:tabular-nums;
   }
   .radio-stage-now{
     margin:0;
-    color:var(--text-muted);
-    font-size:clamp(13px,1vw,16px);
+    color:#cfc6b6;
+    font-size:clamp(13px,.98vw,16px);
     white-space:nowrap;
     overflow:hidden;
     text-overflow:ellipsis;
-    max-width:48%;
+    max-width:46vw;
   }
-  .radio-stage-now strong{ color:var(--text-main); font-weight:600; }
+  .radio-stage-now strong{ color:#f8f5ee; font-weight:600; }
+
+  .radio-live-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 14px;
+    border-radius:999px;
+    border:1px solid rgba(235,198,106,.34);
+    background:rgba(20,18,14,.74);
+    color:#f3efe6;
+    font-size:clamp(12px,.9vw,14.5px);
+    font-weight:600;
+    white-space:nowrap;
+    flex:0 0 auto;
+  }
+  .radio-live-pill svg{ width:15px; height:15px; color:#e4be64; }
+  .radio-live-dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#8e8677;
+  }
+  .radio-live-pill[data-state="playing"] .radio-live-dot{
+    background:#3ee082;
+    box-shadow:0 0 10px rgba(62,224,130,.9);
+  }
+  .radio-live-pill[data-state="loading"] .radio-live-dot{
+    background:#f0c95c;
+    box-shadow:0 0 10px rgba(240,201,92,.85);
+  }
+  .radio-live-pill[data-state="error"] .radio-live-dot{
+    background:#ff7a6b;
+    box-shadow:0 0 10px rgba(255,122,107,.85);
+  }
 
   .radio-carousel-area{
     position:relative;
+    width:100%;
     display:grid;
     grid-template-columns:auto minmax(0,1fr) auto;
     align-items:center;
-    gap:clamp(8px,1.8vw,24px);
+    gap:clamp(10px,1.8vw,28px);
     min-height:0;
     height:100%;
   }
   .radio-nav-arrow{
     position:relative;
-    z-index:40;
+    z-index:45;
     display:grid;
     place-items:center;
-    width:clamp(46px,4.2vw,60px);
-    height:clamp(46px,4.2vw,60px);
-    border-radius:14px;
-    border:1px solid rgba(212,175,55,.32);
-    background:rgba(12,24,42,.86);
-    color:var(--text-main);
+    width:clamp(50px,4.2vw,64px);
+    height:clamp(50px,4.2vw,64px);
+    border-radius:50%;
+    border:1px solid rgba(235,198,106,.45);
+    background:rgba(22,19,15,.72);
+    box-shadow:0 12px 30px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,236,184,.16);
+    color:#f3d277;
     cursor:pointer;
-    transition:transform .16s ease,border-color .16s ease,background-color .16s ease;
+    transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background-color .16s ease;
     -webkit-tap-highlight-color:transparent;
   }
-  .radio-nav-arrow svg{ width:24px; height:24px; }
+  .radio-nav-arrow svg{ width:26px; height:26px; }
   .radio-nav-arrow:hover,
   .radio-nav-arrow.is-pulsing{
-    border-color:rgba(212,175,55,.85);
-    background:rgba(24,44,72,.92);
-    transform:scale(1.06);
+    border-color:rgba(246,213,124,.95);
+    background:rgba(46,36,20,.84);
+    box-shadow:0 14px 34px rgba(0,0,0,.66),0 0 24px rgba(229,190,99,.32);
+    transform:scale(1.07);
   }
-  .radio-nav-arrow:disabled{ opacity:.28; cursor:not-allowed; transform:none; }
+  .radio-nav-arrow:disabled{ opacity:.25; cursor:not-allowed; transform:none; }
 
   .radio-carousel-viewport{
     position:relative;
     width:100%;
-    height:clamp(270px,45vh,430px);
-    perspective:1400px;
+    height:clamp(450px,68vh,670px);
+    perspective:1050px;
     perspective-origin:50% 50%;
     overflow:visible;
     touch-action:pan-y;
@@ -657,29 +751,33 @@
     position:relative;
     width:100%;
     height:100%;
+    transform-style:preserve-3d;
+    z-index:10;
   }
   .radio-card{
     position:absolute;
     left:50%;
     top:50%;
-    width:clamp(260px,28vw,390px);
-    height:clamp(250px,41vh,396px);
-    padding:clamp(18px,2.2vh,28px) clamp(18px,2vw,26px);
+    width:clamp(430px,34vw,570px);
+    height:clamp(455px,67vh,645px);
+    padding:clamp(22px,3vh,36px) clamp(26px,2.8vw,44px);
     display:flex;
     flex-direction:column;
-    align-items:center;
     justify-content:space-between;
-    text-align:center;
-    border-radius:22px;
-    border:1px solid rgba(255,255,255,.12);
-    background:linear-gradient(155deg,rgba(15,30,52,.92),rgba(7,15,29,.96));
-    box-shadow:0 18px 46px rgba(0,0,0,.5);
+    align-items:center;
+    gap:clamp(10px,1.6vh,18px);
+    border-radius:28px;
+    border:1.5px solid rgba(235,198,106,.45);
+    background:rgba(20,18,15,.90);
+    box-shadow:
+      0 30px 84px rgba(0,0,0,.74),
+      inset 0 1px 0 rgba(255,238,196,.18);
     color:var(--text-main);
     cursor:pointer;
     overflow:hidden;
     -webkit-tap-highlight-color:transparent;
     will-change:transform,opacity;
-    transition:transform 320ms cubic-bezier(.22,1,.36,1),opacity 260ms ease,border-color 220ms ease;
+    transition:transform 340ms cubic-bezier(.22,1,.36,1),opacity 260ms ease,border-color 220ms ease,box-shadow 220ms ease;
     transform-origin:center center;
     backface-visibility:hidden;
     -webkit-backface-visibility:hidden;
@@ -689,51 +787,107 @@
     position:absolute;
     inset:0;
     pointer-events:none;
-    background:linear-gradient(135deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.01) 42%,rgba(212,175,55,.05) 100%);
+    background:linear-gradient(142deg,rgba(255,244,218,.12) 0%,rgba(255,255,255,.02) 38%,rgba(218,168,68,.06) 100%);
   }
   .radio-card.is-center{
-    border-color:rgba(212,175,55,.58);
+    border:1.5px solid rgba(242,206,112,.82);
     box-shadow:
-      0 26px 68px rgba(0,0,0,.64),
-      0 0 42px rgba(212,175,55,.16),
-      inset 0 1px 0 rgba(255,255,255,.16);
+      0 34px 96px rgba(0,0,0,.82),
+      0 0 44px rgba(212,175,55,.16),
+      inset 0 1px 0 rgba(255,240,198,.24);
   }
-  .radio-card.is-active-stream{
-    border-color:rgba(212,175,55,.78);
+  .radio-card.is-active-stream:not(.is-center){
+    border-color:rgba(244,205,96,.68);
   }
   .radio-card:focus-visible{
-    outline:3px solid #e5c158;
+    outline:3px solid #f2ce70;
     outline-offset:5px;
-    box-shadow:
-      0 28px 72px rgba(0,0,0,.68),
-      0 0 54px rgba(212,175,55,.28);
   }
-  .radio-card-art{
+
+  .radio-card-top{
     position:relative;
-    width:clamp(108px,15vh,164px);
-    height:clamp(108px,15vh,164px);
-    flex:0 0 auto;
-    display:grid;
-    place-items:center;
-    border-radius:18px;
-    overflow:hidden;
-    border:1px solid rgba(212,175,55,.28);
-    background:
-      radial-gradient(circle at 50% 35%,rgba(212,175,55,.22),transparent 60%),
-      linear-gradient(145deg,#172d4a,#091424);
+    z-index:2;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    min-height:24px;
   }
-  .radio-card-art img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .radio-card-art svg{ width:44%; height:44%; color:var(--accent-gold); }
-  .radio-card-body{
+  .radio-card:not(.is-center) .radio-card-top{ display:none; }
+
+  .radio-card-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    color:#e6c164;
+    font-size:clamp(11.5px,.9vw,14px);
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+  .radio-card-badge svg{ width:15px; height:15px; flex:0 0 auto; }
+  .radio-card.is-playing .radio-card-badge{ color:#8fe6af; }
+  .radio-card-badge[data-state="error"]{ color:#ff9e92; }
+
+  .radio-card-index{
+    color:#bfb5a2;
+    font-size:clamp(12px,.92vw,14.5px);
+    font-weight:600;
+    font-variant-numeric:tabular-nums;
+  }
+
+  .radio-card-main{
     position:relative;
     z-index:1;
     width:100%;
+    flex:1 1 auto;
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    gap:clamp(12px,2vh,22px);
+  }
+  .radio-card:not(.is-center) .radio-card-main{
+    transform:scaleX(1.24);
+    transform-origin:center center;
+  }
+  .radio-card-art{
+    position:relative;
+    width:clamp(132px,21vh,214px);
+    height:clamp(132px,21vh,214px);
+    flex:0 0 auto;
+    display:grid;
+    place-items:center;
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid rgba(235,198,106,.28);
+    background:radial-gradient(circle at 50% 35%,rgba(212,175,55,.16),transparent 65%),#11100e;
+    box-shadow:0 16px 38px rgba(0,0,0,.55);
+  }
+  .radio-card:not(.is-center) .radio-card-art{
+    width:clamp(116px,17vh,170px);
+    height:clamp(116px,17vh,170px);
+  }
+  .radio-card-art img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .radio-card-art svg{ width:44%; height:44%; color:#d9b355; opacity:.9; }
+
+  .radio-card-info{
+    width:100%;
     min-width:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
   }
   .radio-card-title{
     margin:0;
-    color:var(--text-main);
-    font:500 clamp(22px,2.1vw,32px)/1.15 'Fraunces',serif;
+    width:100%;
+    color:#f6f3ec;
+    font:500 clamp(26px,2.5vw,42px)/1.12 'Fraunces',serif;
     display:-webkit-box;
     -webkit-box-orient:vertical;
     -webkit-line-clamp:2;
@@ -741,195 +895,203 @@
     overflow:hidden;
     text-wrap:balance;
   }
-  .radio-card-freq{
-    margin:6px 0 0;
-    color:#b3c0d4;
-    font-size:clamp(14px,1.05vw,17px);
-    font-variant-numeric:tabular-nums;
+  .radio-card:not(.is-center) .radio-card-title{
+    font-size:clamp(21px,1.8vw,28px);
+    -webkit-line-clamp:1;
+    line-clamp:1;
+  }
+  .radio-card-sub{
+    margin:0;
+    width:100%;
+    color:#cbc2b2;
+    font-size:clamp(14px,1.15vw,19px);
+    line-height:1.35;
     white-space:nowrap;
     overflow:hidden;
     text-overflow:ellipsis;
   }
-  .radio-card-cue{
+
+  .radio-card-controls{
     position:relative;
-    z-index:1;
-    margin:0;
-    font-size:clamp(12px,.9vw,14px);
-    font-weight:600;
-    color:var(--accent-gold);
-    letter-spacing:.02em;
-    min-height:18px;
+    z-index:2;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:clamp(10px,1.7vh,18px);
   }
-  .radio-card:not(.is-center) .radio-card-cue{ opacity:0; }
-  .radio-card.is-playing .radio-card-cue{ color:#8fe0aa; }
+  .radio-card:not(.is-center) .radio-card-controls{ display:none; }
 
-  .radio-dock{
-    width:min(1080px,100%);
-    margin:0 auto;
-    padding:clamp(14px,2vh,22px) clamp(16px,2.4vw,28px);
-    border-radius:18px;
-    border:1px solid rgba(212,175,55,.32);
-    background:linear-gradient(155deg,rgba(13,26,46,.92),rgba(7,15,28,.96));
-    box-shadow:
-      0 20px 54px rgba(0,0,0,.52),
-      inset 0 1px 0 rgba(255,255,255,.1);
-  }
-  @supports ((backdrop-filter:blur(18px)) or (-webkit-backdrop-filter:blur(18px))){
-    .radio-nav-arrow{
-      background:rgba(13,26,45,.58);
-      -webkit-backdrop-filter:blur(14px);
-      backdrop-filter:blur(14px);
-    }
-    .radio-card{
-      background:linear-gradient(155deg,rgba(21,41,68,.58),rgba(8,17,31,.72));
-      -webkit-backdrop-filter:blur(18px);
-      backdrop-filter:blur(18px);
-    }
-    .radio-dock{
-      background:linear-gradient(155deg,rgba(16,32,56,.62),rgba(7,15,28,.76));
-      -webkit-backdrop-filter:blur(18px);
-      backdrop-filter:blur(18px);
-    }
-  }
-  .radio-dock-head{
+  .radio-stream-rule-wrap{
+    width:100%;
     display:flex;
-    align-items:baseline;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:8px 20px;
-    margin-bottom:14px;
-    padding-bottom:12px;
-    border-bottom:1px solid rgba(255,255,255,.08);
+    flex-direction:column;
+    align-items:center;
+    gap:7px;
   }
-  .radio-dock-station{
-    display:flex;
-    align-items:baseline;
-    gap:10px;
-    min-width:0;
+  .radio-stream-rule{
+    width:100%;
+    height:3px;
+    border-radius:999px;
+    background:rgba(255,255,255,.16);
+    overflow:hidden;
+    position:relative;
   }
-  .radio-player-eyebrow{
+  .radio-stream-rule-fill{
+    width:100%;
+    height:100%;
+    background:linear-gradient(90deg,rgba(229,190,99,.25) 0%,rgba(245,213,124,.95) 50%,rgba(229,190,99,.25) 100%);
+    opacity:.35;
+    transition:opacity .25s ease;
+  }
+  .radio-card.is-playing .radio-stream-rule-fill{ opacity:1; }
+  .radio-stream-status{
     margin:0;
-    color:var(--accent-gold);
-    font-size:12px;
-    font-weight:700;
-    letter-spacing:.12em;
-    text-transform:uppercase;
-    white-space:nowrap;
-  }
-  .radio-player-title{
-    margin:0;
-    min-width:0;
-    max-width:100%;
-    color:var(--text-main);
-    font:500 clamp(18px,1.5vw,24px) 'Fraunces',serif;
+    color:#d8d0c2;
+    font-size:clamp(12px,.95vw,15px);
+    line-height:1.3;
+    text-align:center;
     white-space:nowrap;
     overflow:hidden;
     text-overflow:ellipsis;
+    max-width:100%;
   }
-  .radio-player-frequency{
-    margin:0;
-    color:var(--text-muted);
-    font-size:14px;
-    font-variant-numeric:tabular-nums;
-    white-space:nowrap;
-  }
-  .radio-player-status{
-    margin:0;
-    color:var(--text-muted);
-    font-size:15px;
-    font-weight:500;
-  }
-  .radio-player-status[data-state="playing"]{ color:#8fe0aa; }
-  .radio-player-status[data-state="loading"]{ color:#f0cf7b; }
-  .radio-player-status[data-state="error"]{ color:#ffb4a9; }
 
-  .radio-player-controls{
+  .radio-transport-row{
+    width:100%;
     display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-  }
-  .radio-control-cluster{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    gap:10px;
-  }
-  .radio-control-button{
-    display:inline-flex;
-    min-width:118px;
-    min-height:48px;
     align-items:center;
     justify-content:center;
-    gap:9px;
-    padding:10px 18px;
-    border:1px solid rgba(212,175,55,.45);
-    border-radius:11px;
-    background:linear-gradient(135deg,#dfb84d,#bc9028);
-    color:#0d141e;
-    font:700 15px 'Inter',sans-serif;
-    white-space:nowrap;
+    gap:clamp(10px,1.9vw,26px);
+  }
+  .radio-icon-btn{
+    display:grid;
+    place-items:center;
+    min-width:clamp(48px,4.2vw,60px);
+    min-height:clamp(48px,4.2vw,60px);
+    padding:8px;
+    border:0;
+    border-radius:50%;
+    background:transparent;
+    color:#e4bd60;
     cursor:pointer;
-    transition:transform .14s ease,border-color .14s ease,filter .14s ease;
+    transition:transform .15s ease,color .15s ease,background-color .15s ease,filter .15s ease;
+    -webkit-tap-highlight-color:transparent;
   }
-  .radio-control-button.secondary{
-    border-color:rgba(255,255,255,.22);
-    background:rgba(255,255,255,.07);
-    color:var(--text-main);
+  .radio-icon-btn svg{
+    width:clamp(24px,2.2vw,31px);
+    height:clamp(24px,2.2vw,31px);
   }
-  .radio-control-button.is-alert{
-    border-color:rgba(255,180,169,.65);
-    color:#ffd7d1;
+  .radio-icon-btn.primary{
+    min-width:clamp(64px,5.6vw,80px);
+    min-height:clamp(64px,5.6vw,80px);
+    color:#f3cf70;
+    filter:drop-shadow(0 6px 18px rgba(229,190,99,.34));
   }
-  .radio-control-button.icon-only{
-    min-width:48px;
-    padding:10px 14px;
-    font-size:17px;
+  .radio-icon-btn.primary svg{
+    width:clamp(38px,3.6vw,50px);
+    height:clamp(38px,3.6vw,50px);
   }
-  .radio-control-button:focus-visible,
+  .radio-icon-btn:hover:not(:disabled){
+    color:#ffe294;
+    background:rgba(240,201,92,.12);
+    transform:scale(1.08);
+  }
+  .radio-icon-btn.is-muted{ color:#b4aa97; }
+  .radio-icon-btn.is-alert{ color:#ff9689; }
+  .radio-icon-btn:disabled{ opacity:.28; cursor:not-allowed; transform:none; }
+  .radio-icon-btn:focus-visible,
   .radio-nav-arrow:focus-visible,
-  .radio-volume:focus-visible,
   .tv-lang-switch button:focus-visible{
-    outline:3px solid #e5c158;
+    outline:3px solid #f2ce70;
     outline-offset:3px;
+    background:rgba(240,201,92,.14);
   }
-  .radio-control-button:disabled{ opacity:.42; cursor:not-allowed; }
-  .radio-control-button svg{ width:19px; height:19px; flex:0 0 auto; }
 
-  .radio-volume-group{
+  .radio-volume-row{
     display:flex;
-    min-height:48px;
     align-items:center;
-    gap:10px;
+    gap:14px;
+    width:min(100%,410px);
   }
-  .radio-volume-label{
-    color:var(--text-muted);
-    font-size:14px;
-    white-space:nowrap;
+  .radio-volume-icon{
+    width:clamp(20px,1.8vw,25px);
+    height:clamp(20px,1.8vw,25px);
+    color:#e4bd60;
+    flex:0 0 auto;
+  }
+  .radio-volume{
+    -webkit-appearance:none;
+    appearance:none;
+    flex:1 1 auto;
+    height:6px;
+    border-radius:999px;
+    background:linear-gradient(to right,#edd182 var(--vol-pct,70%),rgba(255,255,255,.22) var(--vol-pct,70%));
+    outline:none;
+    cursor:pointer;
+  }
+  .radio-volume::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    appearance:none;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#f4d36e;
+    border:2px solid #fff5d4;
+    box-shadow:0 0 10px rgba(240,201,92,.85);
+    cursor:pointer;
+  }
+  .radio-volume::-moz-range-thumb{
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#f4d36e;
+    border:2px solid #fff5d4;
+    box-shadow:0 0 10px rgba(240,201,92,.85);
+    cursor:pointer;
+  }
+  .radio-volume:focus-visible{
+    outline:3px solid #f2ce70;
+    outline-offset:7px;
+    border-radius:999px;
   }
   .radio-volume-value{
-    min-width:40px;
-    color:var(--text-main);
-    font-size:14px;
+    min-width:44px;
+    color:#ece5d7;
+    font-size:clamp(13px,.98vw,15.5px);
     font-weight:600;
     font-variant-numeric:tabular-nums;
     text-align:right;
   }
-  .radio-volume{
-    width:clamp(100px,13vw,165px);
-    accent-color:#d4af37;
-    cursor:pointer;
+
+  .radio-bottom-hint{
+    color:#b5ab98;
+    font-size:clamp(12px,.92vw,14.5px);
+    text-align:center;
+    margin:0;
   }
-  .radio-player-hint{
-    margin:10px 0 0;
-    color:#97a5bc;
-    font-size:13px;
+
+  @supports ((backdrop-filter:blur(22px)) or (-webkit-backdrop-filter:blur(22px))){
+    .radio-nav-arrow{
+      background:rgba(24,20,16,.44);
+      -webkit-backdrop-filter:blur(16px);
+      backdrop-filter:blur(16px);
+    }
+    .radio-card{
+      background:linear-gradient(155deg,rgba(48,42,33,.40) 0%,rgba(22,19,15,.52) 55%,rgba(14,12,10,.64) 100%);
+      -webkit-backdrop-filter:blur(28px) saturate(145%);
+      backdrop-filter:blur(28px) saturate(145%);
+    }
+    .radio-live-pill{
+      background:rgba(22,19,15,.52);
+      -webkit-backdrop-filter:blur(14px);
+      backdrop-filter:blur(14px);
+    }
   }
   @media (prefers-reduced-motion: reduce){
     .radio-card,
     .radio-nav-arrow,
-    .radio-control-button{
+    .radio-icon-btn{
       transition-duration:0.01ms !important;
     }
   }
@@ -951,16 +1113,17 @@
     .info-page.radio-view{ overflow-y:auto; overflow-x:hidden; }
     .info-page.radio-view .info-page-shell{ height:auto; min-height:100%; }
     .radio-player{ height:auto; max-height:none; grid-template-rows:auto auto auto; gap:14px; padding-bottom:18px; }
-    .radio-carousel-viewport{ height:clamp(260px,38vh,340px); overflow:hidden; }
+    .radio-carousel-viewport{ height:clamp(430px,58vh,510px); overflow:hidden; }
+    .radio-card{ width:min(calc(100% - 24px),430px); height:clamp(410px,55vh,485px); min-height:410px; }
   }
   @media(max-width:600px){
-    .info-page{ padding:0 14px 26px; }
+    .info-page{ padding:0 12px 24px; }
     .info-page-header{
       flex-wrap:wrap;
       gap:8px 12px;
       min-height:48px;
       padding:8px 0;
-      margin-bottom:10px;
+      margin-bottom:8px;
     }
     .info-back{ min-height:44px; padding:8px 10px 8px 4px; }
     .info-page-title{ font-size:28px; margin:6px 0 18px; }
@@ -978,24 +1141,42 @@
     .info-header-time strong{ font-size:15px; }
     .info-article-image-wrap{ height:clamp(200px,38vh,360px); }
     .info-article-aside{ padding:16px; }
-    .radio-stage-header{ flex-direction:column; gap:4px; }
-    .radio-stage-now{ max-width:100%; }
-    .radio-carousel-area{ gap:6px; }
-    .radio-nav-arrow{ width:40px; height:40px; border-radius:10px; }
-    .radio-carousel-viewport{ height:252px; overflow:hidden; }
-    .radio-card{ width:min(calc(100% - 10px),258px); height:236px; padding:14px 12px; border-radius:18px; }
-    .radio-card-art{ width:90px; height:90px; border-radius:14px; }
-    .radio-card-title{ font-size:21px; }
-    .radio-dock{ padding:16px 14px; border-radius:16px; }
-    .radio-dock-station{ flex-wrap:wrap; gap:4px 10px; }
-    .radio-player-controls{ gap:9px; justify-content:center; }
-    .radio-control-cluster{ width:100%; justify-content:center; }
-    .radio-control-button{ flex:1 1 110px; min-width:92px; min-height:44px; padding:8px 12px; font-size:14px; }
-    .radio-control-button.icon-only{ flex:0 0 44px; min-width:44px; padding:8px; }
-    .radio-volume-group{ width:100%; justify-content:space-between; min-height:44px; gap:8px; }
-    .radio-volume-label{ display:none; }
-    .radio-volume{ flex:1 1 auto; width:auto; max-width:none; min-width:90px; }
-    .radio-player-hint{ display:none; }
+    .radio-stage-header{ flex-wrap:wrap; gap:8px; }
+    .radio-stage-now{ max-width:100%; order:3; flex:1 1 100%; }
+    .radio-carousel-area{ display:block; }
+    .radio-nav-arrow{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      width:36px;
+      height:36px;
+    }
+    .radio-nav-arrow svg{ width:18px; height:18px; }
+    .radio-nav-arrow.prev{ left:0; }
+    .radio-nav-arrow.next{ right:0; }
+    .radio-nav-arrow:hover,.radio-nav-arrow.is-pulsing{ transform:translateY(-50%) scale(1.06); }
+    .radio-carousel-viewport{ height:456px; overflow:hidden; }
+    .radio-card{
+      width:min(calc(100% - 48px),356px);
+      height:434px;
+      min-height:434px;
+      padding:18px 18px 20px;
+      gap:10px;
+      border-radius:24px;
+    }
+    .radio-card:not(.is-center) .radio-card-main{ transform:scaleX(1.16); }
+    .radio-card-main{ gap:12px; }
+    .radio-card-art{ width:124px; height:124px; border-radius:16px; }
+    .radio-card:not(.is-center) .radio-card-art{ width:104px; height:104px; }
+    .radio-card-title{ font-size:25px; }
+    .radio-card-sub{ font-size:13.5px; }
+    .radio-transport-row{ justify-content:space-between; gap:4px; }
+    .radio-icon-btn{ min-width:44px; min-height:44px; padding:6px; }
+    .radio-icon-btn svg{ width:22px; height:22px; }
+    .radio-icon-btn.primary{ min-width:58px; min-height:58px; }
+    .radio-icon-btn.primary svg{ width:34px; height:34px; }
+    .radio-volume-row{ gap:10px; }
+    .radio-bottom-hint{ font-size:12px; }
   }
 
   footer.hint{
@@ -1877,7 +2058,13 @@
       fallbackContent: 'Sadržaj',
       showPhoto: (i, total) => `Prikaži fotografiju ${i} od ${total}`,
       radioPlayer: 'Radio player',
+      liveRadio: 'Live Radio',
       nowPlaying: 'SADA SVIRA',
+      readyBadge: 'SPREMNO',
+      previewBadge: 'PREGLED · OK ZA PLAY',
+      pausedBadge: 'PAUZIRANO',
+      connectingBadge: 'POVEZIVANJE',
+      errorBadge: 'GREŠKA',
       readyToPlay: 'Spremno za reprodukciju.',
       play: 'Pokreni',
       pause: 'Pauziraj',
@@ -1892,7 +2079,7 @@
       confirmPlayCue: 'Pritisni OK za reprodukciju',
       activePausedCue: 'Odabrana · OK za nastavak',
       activePlayingCue: 'Svira · OK za pauzu',
-      radioHint: 'Koristite LIJEVO / DESNO za pregled stanica, OK za potvrdu reprodukcije, DOLJE za kontrole.',
+      radioHint: 'Odaberite Pokreni za reprodukciju. Zvuk se ne pokreće automatski.',
       streamMissing: 'Stream adresa nije podešena u admin panelu.',
       stationChanged: 'Stanica promijenjena.',
       connecting: 'Povezivanje sa stanicom…',
@@ -1940,7 +2127,13 @@
       fallbackContent: 'Content',
       showPhoto: (i, total) => `Show photo ${i} of ${total}`,
       radioPlayer: 'Radio Player',
+      liveRadio: 'Live Radio',
       nowPlaying: 'NOW PLAYING',
+      readyBadge: 'READY',
+      previewBadge: 'PREVIEW · OK TO PLAY',
+      pausedBadge: 'PAUSED',
+      connectingBadge: 'CONNECTING',
+      errorBadge: 'ERROR',
       readyToPlay: 'Ready to play.',
       play: 'Play',
       pause: 'Pause',
@@ -1955,7 +2148,7 @@
       confirmPlayCue: 'Press OK to play',
       activePausedCue: 'Selected · OK to resume',
       activePlayingCue: 'Playing · OK to pause',
-      radioHint: 'Use LEFT / RIGHT to browse stations, OK to confirm and play, DOWN for controls.',
+      radioHint: 'Select Play to start listening. Audio will not start automatically.',
       streamMissing: 'Stream URL is not configured in the admin panel.',
       stationChanged: 'Station changed.',
       connecting: 'Connecting to station…',
@@ -2003,7 +2196,13 @@
       fallbackContent: 'Inhalt',
       showPhoto: (i, total) => `Foto ${i} von ${total} anzeigen`,
       radioPlayer: 'Radioplayer',
+      liveRadio: 'Live Radio',
       nowPlaying: 'JETZT LÄUFT',
+      readyBadge: 'BEREIT',
+      previewBadge: 'VORSCHAU · OK FÜR PLAY',
+      pausedBadge: 'PAUSIERT',
+      connectingBadge: 'VERBINDUNG',
+      errorBadge: 'FEHLER',
       readyToPlay: 'Bereit zur Wiedergabe.',
       play: 'Abspielen',
       pause: 'Pause',
@@ -2018,7 +2217,7 @@
       confirmPlayCue: 'OK drücken zum Abspielen',
       activePausedCue: 'Ausgewählt · OK für Wiedergabe',
       activePlayingCue: 'Läuft · OK für Pause',
-      radioHint: 'LINKS / RECHTS zum Durchsuchen, OK zum Bestätigen & Abspielen, UNTEN für Steuerung.',
+      radioHint: 'Wählen Sie Abspielen für die Wiedergabe. Ton startet nicht automatisch.',
       streamMissing: 'Stream-Adresse ist im Admin-Panel nicht konfiguriert.',
       stationChanged: 'Sender gewechselt.',
       connecting: 'Verbindung zum Sender wird hergestellt…',
@@ -2066,7 +2265,13 @@
       fallbackContent: 'Contenuto',
       showPhoto: (i, total) => `Mostra foto ${i} di ${total}`,
       radioPlayer: 'Lettore radio',
+      liveRadio: 'Live Radio',
       nowPlaying: 'IN RIPRODUZIONE',
+      readyBadge: 'PRONTO',
+      previewBadge: 'ANTEPRIMA · OK PER PLAY',
+      pausedBadge: 'IN PAUSA',
+      connectingBadge: 'CONNESSIONE',
+      errorBadge: 'ERRORE',
       readyToPlay: 'Pronto per la riproduzione.',
       play: 'Riproduci',
       pause: 'Pausa',
@@ -2081,7 +2286,7 @@
       confirmPlayCue: 'Premi OK per riprodurre',
       activePausedCue: 'Selezionata · OK per riprendere',
       activePlayingCue: 'In onda · OK per pausa',
-      radioHint: 'Usa SINISTRA / DESTRA per sfogliare, OK per confermare e riprodurre, GIÙ per i controlli.',
+      radioHint: 'Seleziona Riproduci per iniziare. L’audio non parte automaticamente.',
       streamMissing: 'Indirizzo stream non configurato nel pannello admin.',
       stationChanged: 'Stazione cambiata.',
       connecting: 'Connessione alla stazione…',
@@ -2853,7 +3058,13 @@
     player.className = 'radio-player';
     player.setAttribute('aria-label', ui().radioPlayer);
 
-    // Stage top bar
+    const ambientBokeh = document.createElement('div');
+    ambientBokeh.className = 'radio-ambient-bokeh';
+    ambientBokeh.setAttribute('aria-hidden', 'true');
+    ambientBokeh.innerHTML = '<div class="radio-bokeh-orb orb-1"></div><div class="radio-bokeh-orb orb-2"></div><div class="radio-bokeh-orb orb-3"></div><div class="radio-bokeh-orb orb-4"></div>';
+    player.appendChild(ambientBokeh);
+
+    // Subtle stage top bar (keeps header guest/room intact above)
     const stageHeader = document.createElement('div');
     stageHeader.className = 'radio-stage-header';
     const titleWrap = document.createElement('div');
@@ -2864,12 +3075,18 @@
     const stageCounter = document.createElement('span');
     stageCounter.className = 'radio-stage-counter';
     titleWrap.append(stageKicker, stageCounter);
+
     const stageNow = document.createElement('p');
     stageNow.className = 'radio-stage-now';
-    stageHeader.append(titleWrap, stageNow);
+
+    const livePill = document.createElement('div');
+    livePill.className = 'radio-live-pill';
+    livePill.dataset.state = 'idle';
+    livePill.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9.2 9.2 0 0 0 0 13M18.5 5.5a9.2 9.2 0 0 1 0 13"/></svg><span>${ui().liveRadio}</span><span class="radio-live-dot" aria-hidden="true"></span>`;
+    stageHeader.append(titleWrap, stageNow, livePill);
     player.appendChild(stageHeader);
 
-    // 3D circular carousel
+    // 3D circular carousel with large frosted dark-gold center card
     const carouselArea = document.createElement('div');
     carouselArea.className = 'radio-carousel-area';
 
@@ -2895,11 +3112,100 @@
     track.setAttribute('aria-label', ui().categories.radio);
     viewport.appendChild(track);
 
+    // Single shared interactive controls mounted inside the centered card
+    const controlsPanel = document.createElement('div');
+    controlsPanel.className = 'radio-card-controls';
+
+    const streamRuleWrap = document.createElement('div');
+    streamRuleWrap.className = 'radio-stream-rule-wrap';
+    const streamRule = document.createElement('div');
+    streamRule.className = 'radio-stream-rule';
+    streamRule.setAttribute('aria-hidden', 'true');
+    const streamRuleFill = document.createElement('div');
+    streamRuleFill.className = 'radio-stream-rule-fill';
+    streamRule.appendChild(streamRuleFill);
+    const streamStatusText = document.createElement('p');
+    streamStatusText.className = 'radio-stream-status';
+    streamStatusText.textContent = ui().confirmPlayCue;
+    streamRuleWrap.append(streamRule, streamStatusText);
+
+    const transportRow = document.createElement('div');
+    transportRow.className = 'radio-transport-row';
+
+    const prevCardBtn = document.createElement('button');
+    prevCardBtn.type = 'button';
+    prevCardBtn.className = 'radio-icon-btn';
+    prevCardBtn.setAttribute('aria-label', ui().previousStation);
+    prevCardBtn.title = ui().previousStation;
+    prevCardBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="5" width="2.8" height="14" rx="1"/><path d="M19 5.5 9.2 12 19 18.5z"/></svg>';
+
+    const muteButton = document.createElement('button');
+    muteButton.type = 'button';
+    muteButton.className = 'radio-icon-btn';
+
+    const playButton = document.createElement('button');
+    playButton.type = 'button';
+    playButton.className = 'radio-icon-btn primary';
+
+    const retryButton = document.createElement('button');
+    retryButton.type = 'button';
+    retryButton.className = 'radio-icon-btn';
+    retryButton.setAttribute('aria-label', ui().reconnect);
+    retryButton.title = ui().reconnect;
+    retryButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
+
+    const nextCardBtn = document.createElement('button');
+    nextCardBtn.type = 'button';
+    nextCardBtn.className = 'radio-icon-btn';
+    nextCardBtn.setAttribute('aria-label', ui().nextStation);
+    nextCardBtn.title = ui().nextStation;
+    nextCardBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5.5 14.8 12 5 18.5z"/><rect x="17.2" y="5" width="2.8" height="14" rx="1"/></svg>';
+
+    transportRow.append(prevCardBtn, muteButton, playButton, retryButton, nextCardBtn);
+
+    const volumeRow = document.createElement('div');
+    volumeRow.className = 'radio-volume-row';
+    volumeRow.innerHTML = '<svg class="radio-volume-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.8 8.2a5.4 5.4 0 0 1 0 7.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+    const volume = document.createElement('input');
+    volume.className = 'radio-volume';
+    volume.type = 'range';
+    volume.min = '0';
+    volume.max = '1';
+    volume.step = '0.05';
+    const initialVol = Number.isFinite(audio.volume) ? audio.volume : radioLastVolume;
+    volume.value = String(initialVol);
+    volume.style.setProperty('--vol-pct', `${Math.round(initialVol * 100)}%`);
+    volume.setAttribute('aria-label', ui().volume);
+
+    const volumeValue = document.createElement('span');
+    volumeValue.className = 'radio-volume-value';
+    volumeValue.textContent = `${Math.round(initialVol * 100)}%`;
+
+    volumeRow.append(volume, volumeValue);
+    controlsPanel.append(streamRuleWrap, transportRow, volumeRow);
+
+    let lastSwipeAt = 0;
+
     const cardEls = stations.map((station, index) => {
-      const card = document.createElement('button');
-      card.type = 'button';
+      const card = document.createElement('div');
       card.className = 'radio-card';
       card.setAttribute('role', 'option');
+
+      const topRow = document.createElement('div');
+      topRow.className = 'radio-card-top';
+
+      const badge = document.createElement('span');
+      badge.className = 'radio-card-badge';
+      badge.dataset.state = 'idle';
+
+      const cardIndex = document.createElement('span');
+      cardIndex.className = 'radio-card-index';
+      cardIndex.textContent = `${index + 1} / ${stations.length}`;
+      topRow.append(badge, cardIndex);
+
+      const main = document.createElement('div');
+      main.className = 'radio-card-main';
 
       const art = document.createElement('div');
       art.className = 'radio-card-art';
@@ -2924,24 +3230,25 @@
         art.appendChild(img);
       }
 
-      const body = document.createElement('div');
-      body.className = 'radio-card-body';
+      const info = document.createElement('div');
+      info.className = 'radio-card-info';
+
       const cardTitle = document.createElement('h2');
       cardTitle.className = 'radio-card-title';
       cardTitle.textContent = entryTitle(station);
-      const cardFreq = document.createElement('p');
-      cardFreq.className = 'radio-card-freq';
-      const stationVal = tr(station, 'value');
-      cardFreq.textContent = stationVal && !/^https?:\/\//i.test(stationVal) ? stationVal : '';
-      body.append(cardTitle, cardFreq);
 
-      const cue = document.createElement('p');
-      cue.className = 'radio-card-cue';
+      const cardSub = document.createElement('p');
+      cardSub.className = 'radio-card-sub';
+      const subCandidate = tr(station, 'subtitle') || tr(station, 'description') || tr(station, 'value');
+      cardSub.textContent = subCandidate && !/^https?:\/\//i.test(subCandidate) ? subCandidate : '';
 
-      card.append(art, body, cue);
+      info.append(cardTitle, cardSub);
+      main.append(art, info);
+      card.append(topRow, main);
 
-      card.addEventListener('click', () => {
+      card.addEventListener('click', (event) => {
         if (Date.now() - lastSwipeAt < 250) return;
+        if (event.target.closest('.radio-card-controls')) return;
         if (index === previewIndex) {
           confirmAndPlay(index, true);
         } else {
@@ -2950,10 +3257,9 @@
       });
 
       track.appendChild(card);
-      return { card, cue };
+      return { card, badge };
     });
 
-    let lastSwipeAt = 0;
     let touchStartX = 0;
     let touchStartY = 0;
     viewport.addEventListener('touchstart', (event) => {
@@ -2974,115 +3280,40 @@
     if (stations.length <= 1) {
       prevArrow.disabled = true;
       nextArrow.disabled = true;
+      prevCardBtn.disabled = true;
+      nextCardBtn.disabled = true;
     }
 
     carouselArea.append(prevArrow, viewport, nextArrow);
     player.appendChild(carouselArea);
 
-    // Glass bottom player dock
-    const dock = document.createElement('div');
-    dock.className = 'radio-dock';
-
-    const dockHead = document.createElement('div');
-    dockHead.className = 'radio-dock-head';
-    const dockStation = document.createElement('div');
-    dockStation.className = 'radio-dock-station';
-    const eyebrow = document.createElement('p');
-    eyebrow.className = 'radio-player-eyebrow';
-    eyebrow.textContent = ui().nowPlaying;
-    const title = document.createElement('p');
-    title.className = 'radio-player-title';
-    const frequency = document.createElement('p');
-    frequency.className = 'radio-player-frequency';
-    dockStation.append(eyebrow, title, frequency);
-
-    const status = document.createElement('p');
-    status.className = 'radio-player-status';
-    status.setAttribute('role', 'status');
-    status.setAttribute('aria-live', 'polite');
-    status.dataset.state = 'idle';
-    status.textContent = ui().readyToPlay;
-    dockHead.append(dockStation, status);
-    dock.appendChild(dockHead);
-
-    const controls = document.createElement('div');
-    controls.className = 'radio-player-controls';
-    const mainCluster = document.createElement('div');
-    mainCluster.className = 'radio-control-cluster';
-
-    const playButton = document.createElement('button');
-    playButton.type = 'button';
-    playButton.className = 'radio-control-button';
-
-    const muteButton = document.createElement('button');
-    muteButton.type = 'button';
-    muteButton.className = 'radio-control-button secondary';
-    muteButton.textContent = audio.muted ? ui().unmute : ui().mute;
-    muteButton.setAttribute('aria-pressed', String(audio.muted));
-
-    const retryButton = document.createElement('button');
-    retryButton.type = 'button';
-    retryButton.className = 'radio-control-button secondary';
-    retryButton.textContent = ui().reconnect;
-
-    mainCluster.append(playButton, muteButton, retryButton);
-
-    const volumeGroup = document.createElement('div');
-    volumeGroup.className = 'radio-volume-group';
-    const volumeLabel = document.createElement('span');
-    volumeLabel.className = 'radio-volume-label';
-    volumeLabel.textContent = ui().volume;
-
-    const volDownButton = document.createElement('button');
-    volDownButton.type = 'button';
-    volDownButton.className = 'radio-control-button secondary icon-only';
-    volDownButton.setAttribute('aria-label', ui().volumeDown);
-    volDownButton.textContent = '−';
-
-    const volume = document.createElement('input');
-    volume.className = 'radio-volume';
-    volume.type = 'range';
-    volume.min = '0';
-    volume.max = '1';
-    volume.step = '0.05';
-    volume.value = String(audio.volume ?? radioLastVolume);
-    volume.tabIndex = -1;
-    volume.setAttribute('aria-label', ui().volume);
-
-    const volUpButton = document.createElement('button');
-    volUpButton.type = 'button';
-    volUpButton.className = 'radio-control-button secondary icon-only';
-    volUpButton.setAttribute('aria-label', ui().volumeUp);
-    volUpButton.textContent = '+';
-
-    const volumeValue = document.createElement('span');
-    volumeValue.className = 'radio-volume-value';
-    volumeValue.textContent = `${Math.round(Number(volume.value) * 100)}%`;
-
-    volumeGroup.append(volumeLabel, volDownButton, volume, volUpButton, volumeValue);
-    controls.append(mainCluster, volumeGroup);
-    dock.appendChild(controls);
-
-    const hint = document.createElement('p');
-    hint.className = 'radio-player-hint';
-    hint.textContent = ui().radioHint;
-    dock.appendChild(hint);
-
-    player.appendChild(dock);
+    const bottomHint = document.createElement('p');
+    bottomHint.className = 'radio-bottom-hint';
+    bottomHint.setAttribute('role', 'status');
+    bottomHint.setAttribute('aria-live', 'polite');
+    bottomHint.textContent = ui().radioHint;
+    player.appendChild(bottomHint);
 
     let currentStatusState = !audio.paused && audio.src ? 'playing' : 'idle';
-    let currentStatusText = !audio.paused && audio.src ? ui().playbackActive : ui().readyToPlay;
+    let currentStatusText = !audio.paused && audio.src ? ui().playbackActive : ui().radioHint;
+
+    function syncMuteButton() {
+      muteButton.innerHTML = audio.muted
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
+      const muteLabel = audio.muted ? ui().unmute : ui().mute;
+      muteButton.setAttribute('aria-label', muteLabel);
+      muteButton.title = muteLabel;
+      muteButton.classList.toggle('is-muted', audio.muted);
+      muteButton.setAttribute('aria-pressed', String(audio.muted));
+    }
 
     function setStatus(message, state) {
       currentStatusState = state;
       currentStatusText = message;
-      status.textContent = message;
-      status.dataset.state = state;
+      livePill.dataset.state = state;
+      bottomHint.textContent = state === 'idle' ? ui().radioHint : message;
       retryButton.classList.toggle('is-alert', state === 'error');
-      const playing = state === 'playing';
-      playButton.innerHTML = playing
-        ? `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg><span>${ui().pause}</span>`
-        : `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>${ui().play}</span>`;
       updateCardStates();
     }
 
@@ -3099,7 +3330,7 @@
     function updateCarouselTransforms() {
       const total = stations.length;
       const isNarrow = window.innerWidth <= 600;
-      const stepX = isNarrow ? 46 : 74;
+      const stepX = isNarrow ? 58 : 70;
 
       cardEls.forEach(({ card }, index) => {
         const delta = computeSignedDelta(index, previewIndex, total);
@@ -3108,34 +3339,38 @@
 
         let tx = delta * stepX;
         let tz = 0;
-        let scale = 1;
+        let scaleX = 1;
+        let scaleY = 1;
         let rotY = 0;
         let opacity = 1;
         let zIndex = 30;
 
         if (absDelta === 1) {
-          tz = -130;
-          scale = isNarrow ? 0.78 : 0.8;
-          rotY = delta < 0 ? 22 : -22;
-          opacity = isNarrow ? 0.56 : 0.76;
+          tz = isNarrow ? -110 : -110;
+          scaleX = isNarrow ? 0.70 : 0.66;
+          scaleY = isNarrow ? 0.80 : 0.84;
+          rotY = delta < 0 ? (isNarrow ? -38 : -44) : (isNarrow ? 38 : 44);
+          opacity = isNarrow ? 0.45 : 0.84;
           zIndex = 20;
         } else if (absDelta === 2 && total >= 5) {
-          tx = (delta < 0 ? -1 : 1) * (isNarrow ? 80 : 128);
-          tz = -270;
-          scale = 0.64;
-          rotY = delta < 0 ? 34 : -34;
+          tx = (delta < 0 ? -1 : 1) * (isNarrow ? 92 : 112);
+          tz = -260;
+          scaleX = 0.50;
+          scaleY = 0.68;
+          rotY = delta < 0 ? -52 : 52;
           opacity = isNarrow ? 0 : 0.36;
           zIndex = 10;
         } else if (absDelta >= 2) {
-          tx = (delta < 0 ? -1 : 1) * 145;
+          tx = (delta < 0 ? -1 : 1) * 130;
           tz = -360;
-          scale = 0.52;
-          rotY = delta < 0 ? 40 : -40;
+          scaleX = 0.44;
+          scaleY = 0.58;
+          rotY = delta < 0 ? -56 : 56;
           opacity = 0;
           zIndex = 1;
         }
 
-        card.style.transform = `translate3d(calc(-50% + ${tx}%), -50%, ${tz}px) scale(${scale}) rotateY(${rotY}deg)`;
+        card.style.transform = `translate3d(calc(-50% + ${tx}%), -50%, ${tz}px) rotateY(${rotY}deg) scale3d(${scaleX}, ${scaleY}, 1)`;
         card.style.opacity = String(opacity);
         card.style.zIndex = String(zIndex);
         card.style.pointerEvents = opacity > 0 ? 'auto' : 'none';
@@ -3144,25 +3379,82 @@
         card.setAttribute('aria-selected', String(isCenter));
       });
 
+      const centerCard = cardEls[previewIndex]?.card;
+      if (centerCard && controlsPanel.parentElement !== centerCard) {
+        const focusedInsideControls = controlsPanel.contains(document.activeElement)
+          ? document.activeElement
+          : null;
+        centerCard.appendChild(controlsPanel);
+        if (focusedInsideControls && !focusedInsideControls.disabled) {
+          focusedInsideControls.focus();
+        }
+      }
+
       stageCounter.textContent = `${previewIndex + 1} / ${stations.length}`;
     }
 
     function updateCardStates() {
       const isPlayingAudio = !audio.paused && currentStatusState === 'playing';
-      cardEls.forEach(({ card, cue }, index) => {
+      const previewStation = stations[previewIndex];
+      const previewHasUrl = Boolean(radioStreamUrl(previewStation));
+      const activeHasUrl = Boolean(radioStreamUrl(stations[activeIndex]));
+      const previewIsActivePlaying = previewIndex === activeIndex && isPlayingAudio;
+
+      playButton.disabled = !previewHasUrl;
+      retryButton.disabled = !activeHasUrl && !previewHasUrl;
+      const playLabel = previewIsActivePlaying ? ui().pause : ui().play;
+      playButton.setAttribute('aria-label', playLabel);
+      playButton.title = playLabel;
+      playButton.innerHTML = previewIsActivePlaying
+        ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 4.6a.9.9 0 0 1 1.38-.76l11 7.4a.9.9 0 0 1 0 1.52l-11 7.4a.9.9 0 0 1-1.38-.76V4.6z"/></svg>';
+
+      if (!previewHasUrl) {
+        streamStatusText.textContent = ui().streamMissing;
+      } else if (previewIsActivePlaying) {
+        streamStatusText.textContent = ui().activePlayingCue;
+      } else if (previewIndex === activeIndex && currentStatusState === 'loading') {
+        streamStatusText.textContent = ui().connecting;
+      } else if (previewIndex === activeIndex && currentStatusState === 'error') {
+        streamStatusText.textContent = ui().streamUnavailable;
+      } else if (previewIndex === activeIndex && currentStatusState === 'paused') {
+        streamStatusText.textContent = ui().activePausedCue;
+      } else {
+        streamStatusText.textContent = ui().confirmPlayCue;
+      }
+
+      const eqIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="12" width="3" height="8" rx="1"/><rect x="10.5" y="5" width="3" height="15" rx="1"/><rect x="17" y="9" width="3" height="11" rx="1"/></svg>';
+
+      cardEls.forEach(({ card, badge }, index) => {
         const isConfirmed = index === activeIndex;
         const isPlayingThis = isConfirmed && isPlayingAudio;
+        const hasUrl = Boolean(radioStreamUrl(stations[index]));
         card.classList.toggle('is-active-stream', isConfirmed);
         card.classList.toggle('is-playing', isPlayingThis);
-        if (!radioStreamUrl(stations[index])) {
-          cue.textContent = ui().streamMissing;
+
+        let label = ui().readyBadge;
+        let stateAttr = 'idle';
+        if (!hasUrl) {
+          label = ui().errorBadge;
+          stateAttr = 'error';
         } else if (isPlayingThis) {
-          cue.textContent = ui().activePlayingCue;
+          label = ui().nowPlaying;
+          stateAttr = 'playing';
+        } else if (isConfirmed && currentStatusState === 'loading') {
+          label = ui().connectingBadge;
+          stateAttr = 'loading';
+        } else if (isConfirmed && currentStatusState === 'error') {
+          label = ui().errorBadge;
+          stateAttr = 'error';
         } else if (isConfirmed && currentStatusState === 'paused') {
-          cue.textContent = ui().activePausedCue;
-        } else {
-          cue.textContent = ui().confirmPlayCue;
+          label = ui().pausedBadge;
+          stateAttr = 'paused';
+        } else if (isPlayingAudio && !isConfirmed) {
+          label = ui().previewBadge;
+          stateAttr = 'preview';
         }
+        badge.dataset.state = stateAttr;
+        badge.innerHTML = `${eqIcon}<span>${label}</span>`;
       });
 
       const activeStation = stations[activeIndex];
@@ -3178,12 +3470,7 @@
 
     function updateDockStationDisplay() {
       const activeStation = stations[activeIndex];
-      title.textContent = entryTitle(activeStation);
-      const stationVal = tr(activeStation, 'value');
-      frequency.textContent = stationVal && !/^https?:\/\//i.test(stationVal) ? stationVal : '';
       const hasUrl = Boolean(radioStreamUrl(activeStation));
-      playButton.disabled = !hasUrl;
-      retryButton.disabled = !hasUrl;
       if (!hasUrl) {
         setStatus(ui().streamMissing, 'error');
       } else {
@@ -3260,23 +3547,27 @@
 
     function applyVolume(nextVal) {
       const clamped = Math.max(0, Math.min(1, Math.round(nextVal * 20) / 20));
+      const pct = `${Math.round(clamped * 100)}%`;
       radioLastVolume = clamped;
       audio.volume = clamped;
       volume.value = String(clamped);
-      volumeValue.textContent = `${Math.round(clamped * 100)}%`;
+      volume.style.setProperty('--vol-pct', pct);
+      volumeValue.textContent = pct;
       if (clamped > 0 && audio.muted) {
         audio.muted = false;
-        muteButton.textContent = ui().mute;
-        muteButton.setAttribute('aria-pressed', 'false');
+        syncMuteButton();
       }
     }
 
+    syncMuteButton();
     prevArrow.addEventListener('click', () => stepCarousel(-1, false));
     nextArrow.addEventListener('click', () => stepCarousel(1, false));
+    prevCardBtn.addEventListener('click', () => stepCarousel(-1, false));
+    nextCardBtn.addEventListener('click', () => stepCarousel(1, false));
 
     audio.addEventListener('playing', () => setStatus(ui().playbackActive, 'playing'), { signal });
     audio.addEventListener('pause', () => {
-      if (status.dataset.state === 'playing' || status.dataset.state === 'loading') {
+      if (livePill.dataset.state === 'playing' || livePill.dataset.state === 'loading') {
         setStatus(ui().playbackPaused, 'paused');
       }
     }, { signal });
@@ -3286,12 +3577,8 @@
     }, { signal });
 
     playButton.addEventListener('click', () => {
-      if (audio.paused) {
-        if (!audio.src && previewIndex !== activeIndex) {
-          confirmAndPlay(previewIndex, false);
-        } else {
-          startActivePlayback();
-        }
+      if (previewIndex !== activeIndex || !audio.src || audio.paused) {
+        confirmAndPlay(previewIndex, false);
       } else {
         audio.pause();
         setStatus(ui().playbackPaused, 'paused');
@@ -3299,17 +3586,18 @@
     });
 
     retryButton.addEventListener('click', () => {
-      startActivePlayback();
+      if (previewIndex !== activeIndex && !radioStreamUrl(stations[activeIndex])) {
+        confirmAndPlay(previewIndex, false);
+      } else {
+        startActivePlayback();
+      }
     });
 
     muteButton.addEventListener('click', () => {
       audio.muted = !audio.muted;
-      muteButton.textContent = audio.muted ? ui().unmute : ui().mute;
-      muteButton.setAttribute('aria-pressed', String(audio.muted));
+      syncMuteButton();
     });
 
-    volDownButton.addEventListener('click', () => applyVolume(Number(volume.value) - 0.1));
-    volUpButton.addEventListener('click', () => applyVolume(Number(volume.value) + 0.1));
     volume.addEventListener('input', () => applyVolume(Number(volume.value)));
 
     window.addEventListener('resize', updateCarouselTransforms, { signal });
@@ -3324,13 +3612,13 @@
         ...Array.from(infoPageEl.querySelectorAll('.tv-lang-switch button')),
       ].filter((el) => el && !el.disabled && !el.hidden);
 
-      const dockControls = [playButton, muteButton, retryButton, volDownButton, volUpButton]
+      const transportControls = [prevCardBtn, muteButton, playButton, retryButton, nextCardBtn]
         .filter((el) => el && !el.disabled && !el.hidden);
 
       const activeEl = document.activeElement;
       const inCenterCard = cardEls.some(({ card }) => card === activeEl);
       const headerIdx = headerControls.indexOf(activeEl);
-      const dockIdx = dockControls.indexOf(activeEl);
+      const transportIdx = transportControls.indexOf(activeEl);
 
       if (inCenterCard) {
         if (event.key === 'ArrowLeft') {
@@ -3344,7 +3632,7 @@
           confirmAndPlay(previewIndex, true);
         } else if (event.key === 'ArrowDown') {
           event.preventDefault();
-          (playButton.disabled ? dockControls[0] : playButton)?.focus();
+          (playButton.disabled ? transportControls[0] : playButton)?.focus();
         } else if (event.key === 'ArrowUp') {
           event.preventDefault();
           headerControls[0]?.focus();
@@ -3352,18 +3640,29 @@
         return;
       }
 
-      if (dockIdx >= 0) {
+      if (transportIdx >= 0) {
         if (event.key === 'ArrowLeft') {
           event.preventDefault();
-          const prevIdx = (dockIdx - 1 + dockControls.length) % dockControls.length;
-          dockControls[prevIdx]?.focus();
+          const prevIdx = (transportIdx - 1 + transportControls.length) % transportControls.length;
+          transportControls[prevIdx]?.focus();
         } else if (event.key === 'ArrowRight') {
           event.preventDefault();
-          const nextIdx = (dockIdx + 1) % dockControls.length;
-          dockControls[nextIdx]?.focus();
+          const nextIdx = (transportIdx + 1) % transportControls.length;
+          transportControls[nextIdx]?.focus();
         } else if (event.key === 'ArrowUp') {
           event.preventDefault();
           focusCenterCard();
+        } else if (event.key === 'ArrowDown') {
+          event.preventDefault();
+          volume.focus();
+        }
+        return;
+      }
+
+      if (activeEl === volume) {
+        if (event.key === 'ArrowUp') {
+          event.preventDefault();
+          (playButton.disabled ? transportControls[0] : playButton)?.focus();
         } else if (event.key === 'ArrowDown') {
           event.preventDefault();
         }
@@ -3390,15 +3689,7 @@
 
       if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
         event.preventDefault();
-        if (activeEl === volume && event.key === 'ArrowUp') {
-          focusCenterCard();
-        } else if (activeEl === volume && event.key === 'ArrowLeft') {
-          volDownButton.focus();
-        } else if (activeEl === volume && event.key === 'ArrowRight') {
-          volUpButton.focus();
-        } else {
-          focusCenterCard();
-        }
+        focusCenterCard();
       }
     }, { signal });
 
