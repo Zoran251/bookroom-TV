@@ -1394,7 +1394,7 @@
             );
           } else {
             setFormStatus(
-              'Upit je sačuvan u bazi, ali Telegram obavještenje nije aktivno na ovom serveru (provjerite da su varijable dodate i urađen Redeploy na Vercelu).',
+              `Upit je sačuvan u bazi, ali Telegram obavještenje nije aktivno: ${result?.telegramWarning || 'provjerite da su varijable dodate za Production i urađen Redeploy na Vercelu.'}`,
               'warn',
             );
           }

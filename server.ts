@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import express from 'express';
 import { translateRequestBody } from './lib/translate.js';
 import { handleInquiryRequest } from './lib/inquiry.js';
+import { handleAdminEventRequest } from './lib/adminEvent.js';
 
 const rootDir = import.meta.dirname;
 const PORT = Number(process.env.PORT) || 3000;
@@ -19,6 +20,12 @@ async function startServer() {
 
   app.post('/api/inquiry', async (req, res) => {
     const result = await handleInquiryRequest(req.body);
+    return res.status(result.status).json(result.body);
+  });
+
+  app.post('/api/admin-event', async (req, res) => {
+    const authHeader = typeof req.headers?.authorization === 'string' ? req.headers.authorization : '';
+    const result = await handleAdminEventRequest(req.body, authHeader);
     return res.status(result.status).json(result.body);
   });
 

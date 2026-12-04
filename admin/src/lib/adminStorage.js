@@ -740,6 +740,78 @@ async function prepareModuleEntryTranslations(moduleName, entries, existingById)
   return { entries: nextEntries, translationError }
 }
 
+const lastAdminEventMeta = {
+  username: '',
+  hotelName: '',
+}
+
+async function resolveAdminEventMeta() {
+  let username = lastAdminEventMeta.username
+  let hotelName = lastAdminEventMeta.hotelName
+  let accessToken = ''
+
+  if (!supabase) {
+    try {
+      const store = readLocalStore()
+      const account = store.accounts.find((item) => item.id === store.sessionUserId)
+      if (account) {
+        username = account.username || username
+        const hotel = store.hotels.find((item) => item.id === account.hotelId)
+        if (hotel?.name) hotelName = hotel.name
+      }
+    } catch {
+      // ignore local store lookup issues
+    }
+    return { username, hotelName, accessToken }
+  }
+
+  try {
+    const { data } = await supabase.auth.getSession()
+    const session = data?.session || null
+    if (session?.access_token) accessToken = session.access_token
+    const user = session?.user
+    if (user) {
+      username = user.user_metadata?.admin_username || String(user.email || '').replace(/@admins\.bookroom\.local$/i, '') || username
+      if (!hotelName && user.user_metadata?.hotel_name) {
+        hotelName = user.user_metadata.hotel_name
+      }
+    }
+  } catch {
+    // ignore session read errors
+  }
+
+  return { username, hotelName, accessToken }
+}
+
+function emitAdminTelegramEvent(eventType, details = {}) {
+  if (typeof fetch !== 'function') return
+  Promise.resolve()
+    .then(async () => {
+      const meta = await resolveAdminEventMeta()
+      const payload = {
+        eventType,
+        username: details.username || meta.username || 'Admin',
+        hotelName: details.hotelName || meta.hotelName || 'Hotel',
+        city: details.city || '',
+        moduleName: details.moduleName || '',
+        roomNumber: details.roomNumber || '',
+        itemCount: details.itemCount ?? null,
+        summary: details.summary || '',
+      }
+      const headers = { 'Content-Type': 'application/json' }
+      if (eventType !== 'admin_signup' && meta.accessToken) {
+        headers.Authorization = `Bearer ${meta.accessToken}`
+      }
+      await fetch('/api/admin-event', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload),
+        keepalive: true,
+      }).catch(() => {})
+    })
+    .catch(() => {})
+}
+
 export async function createTvPairing(roomNumber, customCode = '') {
   const room = roomNumber.trim()
   if (!room) throw new Error('Broj sobe je obavezan.')
@@ -771,6 +843,10 @@ export async function createTvPairing(roomNumber, customCode = '') {
     }
     store.pairings[hotelId] = [pairing, ...(store.pairings[hotelId] || [])]
     writeLocalStore(store)
+    emitAdminTelegramEvent('tv_pairing_created', {
+      roomNumber: room,
+      summary: rawCustom ? 'Prilagođena lozinka' : 'Automatski generisan kod',
+    })
     return {
       id: pairing.id,
       room_number: pairing.room_number,
@@ -797,6 +873,10 @@ export async function createTvPairing(roomNumber, customCode = '') {
     }
     throw error
   }
+  emitAdminTelegramEvent('tv_pairing_created', {
+    roomNumber: room,
+    summary: rawCustom ? 'Prilagođena lozinka' : 'Automatski generisan kod',
+  })
   return { ...data, code, isCustom: Boolean(rawCustom) }
 }
 
@@ -828,43 +908,53 @@ export async function revokeTvPairing(pairingId) {
     const store = readLocalStore()
     const hotelId = await getHotelId()
     const list = store.pairings[hotelId] || []
+    const target = list.find((item) => item.id === pairingId)
     store.pairings[hotelId] = list.map((item) =>
       item.id === pairingId && !item.revoked_at
         ? { ...item, revoked_at: new Date().toISOString() }
         : item,
     )
     writeLocalStore(store)
+    emitAdminTelegramEvent('tv_pairing_revoked', { roomNumber: target?.room_number || '' })
     return
   }
 
   const hotelId = await getHotelId()
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('tv_console_pairings')
     .update({ revoked_at: new Date().toISOString() })
     .eq('hotel_id', hotelId)
     .eq('id', pairingId)
     .is('revoked_at', null)
+    .select('room_number')
+    .maybeSingle()
 
   if (error) throw error
+  emitAdminTelegramEvent('tv_pairing_revoked', { roomNumber: data?.room_number || '' })
 }
 
 export async function deleteTvPairing(pairingId) {
   if (!supabase) {
     const store = readLocalStore()
     const hotelId = await getHotelId()
+    const target = (store.pairings[hotelId] || []).find((item) => item.id === pairingId)
     store.pairings[hotelId] = (store.pairings[hotelId] || []).filter((item) => item.id !== pairingId)
     writeLocalStore(store)
+    emitAdminTelegramEvent('tv_pairing_deleted', { roomNumber: target?.room_number || '' })
     return
   }
 
   const hotelId = await getHotelId()
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('tv_console_pairings')
     .delete()
     .eq('hotel_id', hotelId)
     .eq('id', pairingId)
+    .select('room_number')
+    .maybeSingle()
 
   if (error) throw error
+  emitAdminTelegramEvent('tv_pairing_deleted', { roomNumber: data?.room_number || '' })
 }
 
 export async function signInAdmin(username, pin) {
@@ -925,6 +1015,11 @@ export async function signUpAdmin({ username, pin, hotelName, city }) {
     store.activeHotelId = hotelId
     writeLocalStore(store)
     notifyTvSync('signup')
+    emitAdminTelegramEvent('admin_signup', {
+      username: normalized,
+      hotelName,
+      city: city || '',
+    })
     return { user: { id: accountId, email } }
   }
 
@@ -943,6 +1038,12 @@ export async function signUpAdmin({ username, pin, hotelName, city }) {
   if (!data.user) throw new Error('Registracija nije uspjela.')
 
   if (data.session) await supabase.auth.signOut()
+
+  emitAdminTelegramEvent('admin_signup', {
+    username: normalized,
+    hotelName,
+    city: city || '',
+  })
 
   return { user: data.user }
 }
@@ -996,6 +1097,10 @@ export async function getAdminContext() {
   }
 
   if (error) throw error
+  if (data) {
+    lastAdminEventMeta.username = data.username || lastAdminEventMeta.username
+    lastAdminEventMeta.hotelName = data.hotels?.name || data.hotel_name || lastAdminEventMeta.hotelName
+  }
   return data
     ? {
         user,
@@ -1073,6 +1178,16 @@ export async function saveHotelHeader(values) {
     store.hotels[hotelIndex] = updated
     writeLocalStore(store)
     notifyTvSync('hotel_header')
+    lastAdminEventMeta.hotelName = updated.name || lastAdminEventMeta.hotelName
+    emitAdminTelegramEvent('hotel_header_updated', {
+      hotelName: updated.name,
+      city: updated.city || '',
+      summary: [
+        updated.phone ? `Tel: ${updated.phone}` : '',
+        updated.email ? `Email: ${updated.email}` : '',
+        updated.welcome_text ? `Pozdrav: ${updated.welcome_text.slice(0, 80)}` : '',
+      ].filter(Boolean).join(' · '),
+    })
     return { ...updated, translationError }
   }
 
@@ -1109,6 +1224,16 @@ export async function saveHotelHeader(values) {
 
   if (error) throw error
   notifyTvSync('hotel_header')
+  lastAdminEventMeta.hotelName = data.name || values.name || lastAdminEventMeta.hotelName
+  emitAdminTelegramEvent('hotel_header_updated', {
+    hotelName: data.name || values.name,
+    city: data.city || values.city || '',
+    summary: [
+      values.phone ? `Tel: ${values.phone}` : '',
+      values.email ? `Email: ${values.email}` : '',
+      values.welcomeText ? `Pozdrav: ${values.welcomeText.slice(0, 80)}` : '',
+    ].filter(Boolean).join(' · '),
+  })
   return { ...data, translations: data.translations || translations || null, translationError }
 }
 
@@ -1490,6 +1615,15 @@ export async function saveModuleEntries(moduleName, entries) {
     store.entries[hotelId][moduleName] = translatedEntries
     writeLocalStore(store)
     notifyTvSync(`module:${moduleName}`)
+    emitAdminTelegramEvent('module_entries_updated', {
+      moduleName,
+      itemCount: translatedEntries.length,
+      summary: translatedEntries
+        .map((entry) => entry.title || entry.name || '')
+        .filter(Boolean)
+        .slice(0, 4)
+        .join(', '),
+    })
     return { entries: translatedEntries, translationError }
   }
 
@@ -1554,6 +1688,15 @@ export async function saveModuleEntries(moduleName, entries) {
   }
 
   notifyTvSync(`module:${moduleName}`)
+  emitAdminTelegramEvent('module_entries_updated', {
+    moduleName,
+    itemCount: translatedEntries.length,
+    summary: translatedEntries
+      .map((entry) => entry.title || entry.name || '')
+      .filter(Boolean)
+      .slice(0, 4)
+      .join(', '),
+  })
   return { entries: translatedEntries, translationError }
 }
 
@@ -1612,6 +1755,11 @@ export async function saveBookings(entries) {
     }))
     writeLocalStore(store)
     notifyTvSync('bookings')
+    const roomsPreview = entries.map((e) => e.room).filter(Boolean).slice(0, 6).join(', ')
+    emitAdminTelegramEvent('bookings_updated', {
+      itemCount: entries.length,
+      summary: roomsPreview ? `Sobe: ${roomsPreview}` : 'Lista rezervacija ažurirana',
+    })
     return
   }
 
@@ -1645,6 +1793,11 @@ export async function saveBookings(entries) {
   }
 
   notifyTvSync('bookings')
+  const roomsPreview = entries.map((e) => e.room).filter(Boolean).slice(0, 6).join(', ')
+  emitAdminTelegramEvent('bookings_updated', {
+    itemCount: entries.length,
+    summary: roomsPreview ? `Sobe: ${roomsPreview}` : 'Lista rezervacija ažurirana',
+  })
 }
 
 export function subscribeToHotelUpdates(onUpdate) {
