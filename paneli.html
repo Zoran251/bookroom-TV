@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="bs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#120f15" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <title>Bookroom TV — Izbor panela</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+      :root {
+        --bg: #120f15;
+        --panel: #1b1820;
+        --panel-2: #241f2d;
+        --gold: #d3b57d;
+        --gold-strong: #c79d52;
+        --text: #f3efe9;
+        --muted: #c9bfd3;
+        --border: rgba(255,255,255,0.08);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px 0;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background:
+          radial-gradient(circle at top, rgba(140, 112, 78, 0.24), transparent 34%),
+          linear-gradient(180deg, #0f0d13 0%, var(--bg) 100%);
+        color: var(--text);
+      }
+
+      .wrap {
+        width: min(900px, calc(100% - 32px));
+        background: rgba(18, 15, 21, 0.86);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 32px 28px;
+        box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-bottom: 18px;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.9rem;
+        border-bottom: 1px solid transparent;
+        transition: color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .back-link:hover,
+      .back-link:focus-visible {
+        color: var(--gold);
+        border-color: rgba(211, 181, 125, 0.5);
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-family: 'Fraunces', serif;
+        font-weight: 500;
+        font-size: clamp(2rem, 4vw, 2.85rem);
+        text-align: center;
+        letter-spacing: 0.01em;
+      }
+
+      .subtitle {
+        margin: 0 0 28px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 1rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 22px;
+      }
+
+      .card {
+        display: block;
+        padding: 28px 22px;
+        border-radius: 18px;
+        text-decoration: none;
+        color: var(--text);
+        background: linear-gradient(180deg, var(--panel), var(--panel-2));
+        border: 1px solid var(--border);
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .card:hover,
+      .card:focus-visible {
+        transform: translateY(-4px);
+        border-color: rgba(211,181,125,0.7);
+        box-shadow: 0 18px 30px rgba(0,0,0,0.25);
+      }
+
+      .card:focus-visible,
+      .install-app:focus-visible,
+      .back-link:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 4px;
+      }
+
+      .install-app {
+        display: block;
+        margin: 22px auto 0;
+        padding: 12px 20px;
+        border: 1px solid rgba(211,181,125,0.55);
+        border-radius: 12px;
+        background: rgba(211,181,125,0.12);
+        color: var(--text);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .install-app[hidden] { display: none; }
+
+      .kicker {
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--gold);
+        font-weight: 600;
+      }
+
+      h2 {
+        margin: 12px 0 10px;
+        font-family: 'Fraunces', serif;
+        font-weight: 500;
+        font-size: clamp(1.45rem, 2vw, 1.85rem);
+      }
+
+      p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <a class="back-link" href="/">← Nazad na početnu stranicu</a>
+      <h1>Bookroom TV</h1>
+      <p class="subtitle">Izaberite panel koji želite da otvorite</p>
+
+      <div class="grid">
+        <a class="card" href="admin/?mode=register" aria-label="Registrujte admin profil">
+          <div class="kicker">Recepcija i menadžment</div>
+          <h2>Admin panel</h2>
+          <p>Registrujte se ili prijavite korisničkim imenom i PIN-om, pa upravljajte svojim hotelom i rezervacijama.</p>
+        </a>
+
+        <a class="card" href="hotel-tv-panel.html" aria-label="Otvorite TV konzolu">
+          <div class="kicker">Hotelska soba</div>
+          <h2>TV konzola</h2>
+          <p>Pregled sadržaja za goste i prikaz aktivnog hotelskog TV ekrana za sobu.</p>
+        </a>
+      </div>
+      <button class="install-app" id="installAppButton" type="button" hidden>Instaliraj Bookroom TV</button>
+    </main>
+    <script src="/pwa-register.js"></script>
+  </body>
+</html>

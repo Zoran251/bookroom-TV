@@ -3,6 +3,7 @@ const CACHE_NAME = `${CACHE_PREFIX}v1`;
 const APP_SHELL = [
   '/',
   '/index.html',
+  '/paneli.html',
   '/hotel-tv-panel.html',
   '/admin/',
   '/admin/index.html',

@@ -22,6 +22,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: path.resolve(rootDir, 'index.html'),
+        paneli: path.resolve(rootDir, 'paneli.html'),
         admin: path.resolve(adminDir, 'index.html'),
         tv: path.resolve(rootDir, 'hotel-tv-panel.html'),
         tvInfo: path.resolve(rootDir, 'tv-info.html'),

@@ -1741,3 +1741,56 @@ export function subscribeToHotelUpdates(onUpdate) {
     }
   }
 }
+
+const DEMO_INQUIRIES_KEY = 'bookroom_tv_demo_inquiries_v1'
+
+export async function submitDemoInquiry({ fullName, hotelName, email, roomsOrPhone = '', message = '' }) {
+  const cleanName = typeof fullName === 'string' ? fullName.trim() : ''
+  const cleanHotel = typeof hotelName === 'string' ? hotelName.trim() : ''
+  const cleanEmail = typeof email === 'string' ? email.trim() : ''
+  const cleanRoomsOrPhone = typeof roomsOrPhone === 'string' ? roomsOrPhone.trim() : ''
+  const cleanMessage = typeof message === 'string' ? message.trim() : ''
+
+  if (cleanName.length < 2) {
+    throw new Error('Unesite ime i prezime (najmanje 2 znaka).')
+  }
+  if (cleanHotel.length < 2) {
+    throw new Error('Unesite naziv hotela ili objekta.')
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+    throw new Error('Unesite ispravnu email adresu.')
+  }
+
+  const record = {
+    full_name: cleanName.slice(0, 120),
+    hotel_name: cleanHotel.slice(0, 140),
+    email: cleanEmail.slice(0, 180),
+    rooms_or_phone: cleanRoomsOrPhone ? cleanRoomsOrPhone.slice(0, 120) : null,
+    message: cleanMessage ? cleanMessage.slice(0, 2000) : null,
+  }
+
+  if (supabase) {
+    const { error } = await supabase.from('demo_inquiries').insert(record)
+    if (!error) {
+      return { storedIn: 'supabase' }
+    }
+    const msg = String(error.message || '').toLowerCase()
+    const isMissingTable = error.code === '42P01' || msg.includes('demo_inquiries')
+    if (!isMissingTable) {
+      throw new Error('Slanje upita trenutno nije uspjelo. Pokušajte ponovo za nekoliko trenutaka.')
+    }
+  }
+
+  if (typeof window !== 'undefined' && window.localStorage) {
+    try {
+      const existing = JSON.parse(window.localStorage.getItem(DEMO_INQUIRIES_KEY) || '[]')
+      const list = Array.isArray(existing) ? existing : []
+      list.unshift({ ...record, id: createId(), created_at: new Date().toISOString() })
+      window.localStorage.setItem(DEMO_INQUIRIES_KEY, JSON.stringify(list.slice(0, 50)))
+    } catch {
+      // ignore storage quota errors
+    }
+  }
+  return { storedIn: 'local' }
+}
+

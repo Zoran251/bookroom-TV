@@ -4,153 +4,1241 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#120f15" />
+    <meta
+      name="description"
+      content="Bookroom TV pretvara hotelske televizore u personalizovanog digitalnog domaćina: povežite rezervaciju sa sobom i dočekajte svakog gosta po imenu na njegovom jeziku."
+    />
+    <meta property="og:title" content="Bookroom TV" />
+    <meta
+      property="og:description"
+      content="Personalizovani hotelski TV sistem i upravljanje rezervacijama gostiju za moderne hotele."
+    />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/icons/icon-192.png" type="image/png" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-    <title>Bookroom TV — Izbor panela</title>
+    <title>Bookroom TV — Personalizovani hotelski TV i rezervacije</title>
     <style>
+      @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
       :root {
         --bg: #120f15;
+        --bg-room: #14100f;
         --panel: #1b1820;
         --panel-2: #241f2d;
-        --gold: #d3b57d;
-        --gold-strong: #c79d52;
+        --tv-screen: #17131e;
+        --tile-purple: #4b3d63;
+        --gold: #c9a469;
+        --gold-bright: #d9bb86;
+        --teal: #4fb3ab;
+        --danger: #e49797;
         --text: #f3efe9;
-        --muted: #c9bfd3;
-        --border: rgba(255,255,255,0.08);
+        --muted: #b9afc6;
+        --dim: #8a8098;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(201, 164, 105, 0.34);
+        --radius: 16px;
+        --container: 1200px;
       }
 
-      * { box-sizing: border-box; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
 
       body {
-        margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        font-family: Arial, Helvetica, sans-serif;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
         background:
-          radial-gradient(circle at top, rgba(140, 112, 78, 0.28), transparent 30%),
-          linear-gradient(180deg, #0f0d13 0%, var(--bg) 100%);
+          radial-gradient(ellipse 980px 520px at 78% 0%, rgba(201, 164, 105, 0.13), transparent 62%),
+          radial-gradient(ellipse 760px 480px at 15% 42%, rgba(75, 61, 99, 0.12), transparent 65%),
+          var(--bg);
         color: var(--text);
+        line-height: 1.6;
+        letter-spacing: 0.008em;
+        -webkit-font-smoothing: antialiased;
       }
+
+      img { display: block; max-width: 100%; }
+
+      a { color: inherit; }
 
       .wrap {
-        width: min(900px, calc(100% - 32px));
-        background: rgba(18, 15, 21, 0.8);
-        border: 1px solid var(--border);
-        border-radius: 22px;
-        padding: 32px 28px;
-        box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+        width: min(var(--container), calc(100% - 40px));
+        margin: 0 auto;
       }
 
-      h1 {
-        margin: 0 0 10px;
-        font-size: clamp(2rem, 4vw, 3rem);
-        text-align: center;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
+      /* Top Bar Contract: 3 zones, single row */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(18, 15, 21, 0.88);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
       }
 
-      .subtitle {
-        margin: 0 0 28px;
-        text-align: center;
-        color: var(--muted);
-        font-size: 1rem;
+      .topbar-inner {
+        width: min(var(--container), calc(100% - 40px));
+        margin: 0 auto;
+        min-height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
       }
 
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 22px;
-      }
-
-      .card {
-        display: block;
-        padding: 28px 22px;
-        border-radius: 18px;
+      .brand {
+        font-family: 'Fraunces', serif;
+        font-size: 1.25rem;
+        font-weight: 500;
+        color: var(--text);
         text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        letter-spacing: 0.01em;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .nav a {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--muted);
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 6px 0;
+        border-bottom: 1px solid transparent;
+        transition: color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .nav a:hover,
+      .nav a:focus-visible {
         color: var(--text);
-        background: linear-gradient(180deg, var(--panel), var(--panel-2));
-        border: 1px solid var(--border);
-        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+        border-bottom-color: var(--gold);
       }
 
-      .card:hover,
-      .card:focus-visible {
-        transform: translateY(-4px);
-        border-color: rgba(211,181,125,0.7);
-        box-shadow: 0 18px 30px rgba(0,0,0,0.25);
-      }
-
-      .card:focus-visible,
-      .install-app:focus-visible {
-        outline: 4px solid var(--gold);
-        outline-offset: 5px;
-      }
-
-      .install-app {
-        display: block;
-        margin: 22px auto 0;
-        padding: 12px 20px;
-        border: 1px solid rgba(211,181,125,0.55);
-        border-radius: 12px;
-        background: rgba(211,181,125,0.12);
-        color: var(--text);
-        font: inherit;
-        font-weight: 700;
-        cursor: pointer;
-      }
-
-      .install-app[hidden] { display: none; }
-
-      .badge {
+      .cta-nav,
+      .btn-primary {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-width: 74px;
-        padding: 7px 12px;
-        border-radius: 999px;
-        background: rgba(211,181,125,0.12);
+        padding: 11px 22px;
+        min-height: 42px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--gold-bright), #a97f44);
+        color: #19130c;
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 700;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: transform 0.14s ease, opacity 0.14s ease;
+      }
+
+      .cta-nav:hover,
+      .btn-primary:hover { opacity: 0.94; transform: translateY(-1px); }
+      .cta-nav:active,
+      .btn-primary:active { transform: translateY(0); }
+      .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+      }
+
+      /* Hero */
+      .hero {
+        padding: 58px 0 64px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.02fr 1.18fr;
+        gap: 44px;
+        align-items: stretch;
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 8px 0;
+      }
+
+      .kicker {
+        font-size: 0.82rem;
+        font-weight: 600;
         color: var(--gold);
-        border: 1px solid rgba(211,181,125,0.4);
-        font-size: 0.72rem;
-        letter-spacing: 0.09em;
-        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 16px;
       }
 
-      h2 {
-        margin: 18px 0 10px;
-        font-size: clamp(1.5rem, 2vw, 2rem);
+      .hero h1 {
+        font-family: 'Fraunces', serif;
+        font-size: clamp(2.25rem, 4vw, 3.6rem);
+        font-weight: 500;
+        line-height: 1.1;
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+        margin-bottom: 20px;
       }
 
-      p {
-        margin: 0;
+      .hero-lead {
+        font-size: 1.02rem;
         color: var(--muted);
-        line-height: 1.6;
+        max-width: 54ch;
+        margin-bottom: 30px;
+        line-height: 1.65;
+      }
+
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 22px;
+      }
+
+      .link-quiet {
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--text);
+        text-decoration: none;
+        padding: 10px 2px;
+        border-bottom: 1px solid rgba(201, 164, 105, 0.45);
+        transition: color 0.15s ease, border-color 0.15s ease;
+        white-space: nowrap;
+      }
+
+      .link-quiet:hover {
+        color: var(--gold-bright);
+        border-color: var(--gold-bright);
+      }
+
+      .hero-highlights {
+        margin-top: 34px;
+        padding-top: 22px;
+        border-top: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .hero-highlight strong {
+        display: block;
+        font-family: 'Fraunces', serif;
+        font-size: 1.35rem;
+        font-weight: 500;
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hero-highlight span {
+        display: block;
+        margin-top: 3px;
+        font-size: 0.8rem;
+        color: var(--dim);
+      }
+
+      .media-frame {
+        position: relative;
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background:
+          radial-gradient(circle at 70% 35%, rgba(201, 164, 105, 0.2), transparent 55%),
+          linear-gradient(155deg, var(--panel-2), var(--panel));
+        min-height: 360px;
+      }
+
+      .media-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .media-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(14, 11, 17, 0.88) 0%, rgba(14, 11, 17, 0.34) 40%, transparent 75%);
+        display: flex;
+        align-items: flex-end;
+        padding: 22px 24px;
+      }
+
+      .media-caption {
+        font-size: 0.85rem;
+        color: var(--text);
+      }
+
+      .media-caption span {
+        color: var(--gold-bright);
+        font-weight: 600;
+      }
+
+      /* Sections */
+      .section {
+        padding: 72px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 36px;
+      }
+
+      .section-head h2 {
+        font-family: 'Fraunces', serif;
+        font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+        font-weight: 500;
+        line-height: 1.18;
+        text-wrap: balance;
+        max-width: 24ch;
+      }
+
+      .section-head p {
+        color: var(--muted);
+        max-width: 52ch;
+        font-size: 0.96rem;
+      }
+
+      /* 01-03 Workflow + Reception Visual */
+      .workflow-grid {
+        display: grid;
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 36px;
+        align-items: stretch;
+      }
+
+      .step-list {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .step-row {
+        padding: 22px 0;
+        border-bottom: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: 54px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .step-row:first-child { border-top: 1px solid var(--border); }
+
+      .step-num {
+        font-family: 'Fraunces', serif;
+        font-size: 1.35rem;
+        color: var(--gold);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.3;
+      }
+
+      .step-row h3 {
+        font-size: 1.08rem;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+
+      .step-row p {
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+
+      /* Read-Only Demo Showcase */
+      .demo-stage {
+        display: grid;
+        grid-template-columns: 0.92fr 1.28fr;
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .demo-panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        user-select: none;
+      }
+
+      .demo-panel-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 16px;
+      }
+
+      .demo-panel-head h3 {
+        font-family: 'Fraunces', serif;
+        font-size: 1.18rem;
+        font-weight: 500;
+      }
+
+      .demo-readonly-note {
+        font-size: 0.78rem;
+        color: var(--dim);
+      }
+
+      .booking-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .booking-row {
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: 58px 1fr auto;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .booking-row.is-featured {
+        border-color: var(--border-strong);
+      }
+
+      .room-box {
+        height: 46px;
+        border-radius: 9px;
+        background: linear-gradient(155deg, #3c3052, #2a2238);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Fraunces', serif;
+        font-size: 1.05rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .booking-guest {
+        font-weight: 600;
+        font-size: 0.94rem;
+      }
+
+      .booking-dates {
+        font-size: 0.8rem;
+        color: var(--dim);
+        margin-top: 2px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .booking-state {
+        font-size: 0.78rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .booking-state.active { color: var(--teal); }
+      .booking-state.upcoming { color: var(--gold); }
+      .booking-state.past { color: var(--dim); }
+
+      .demo-flow-note {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+
+      .demo-flow-note strong { color: var(--gold-bright); font-weight: 600; }
+
+      /* TV Screen Mockup inside Demo */
+      .tv-bezel {
+        background: #0b0a0d;
+        border-radius: 16px;
+        padding: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .tv-screen {
+        flex: 1;
+        border-radius: 9px;
+        background:
+          radial-gradient(circle at 82% 78%, rgba(201, 164, 105, 0.16), transparent 46%),
+          linear-gradient(180deg, #1b1623 0%, #13101a 100%);
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .tv-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 0.76rem;
+      }
+
+      .tv-hotel-brand {
+        font-family: 'Fraunces', serif;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--text);
+      }
+
+      .tv-hotel-brand span {
+        display: block;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.62rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--dim);
+      }
+
+      .tv-guest-line {
+        text-align: center;
+        font-family: 'Fraunces', serif;
+        font-size: 0.98rem;
+      }
+
+      .tv-guest-line strong { color: var(--gold-bright); font-weight: 600; }
+
+      .tv-guest-sub {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.72rem;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .tv-lang-time {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        color: var(--muted);
+      }
+
+      .tv-lang-time strong {
+        display: block;
+        color: var(--text);
+        font-size: 0.92rem;
+      }
+
+      .tv-welcome-banner {
+        border: 1px solid rgba(201, 164, 105, 0.28);
+        border-radius: 10px;
+        padding: 12px 14px;
+        background: linear-gradient(135deg, rgba(75, 61, 99, 0.28), rgba(27, 24, 32, 0.65));
+      }
+
+      .tv-welcome-banner small {
+        display: block;
+        font-size: 0.72rem;
+        color: var(--gold);
+        margin-bottom: 3px;
+      }
+
+      .tv-welcome-banner p {
+        font-family: 'Fraunces', serif;
+        font-size: 0.98rem;
+        color: var(--text);
+      }
+
+      .tv-tiles {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .tv-tile {
+        border-radius: 9px;
+        padding: 12px 10px 10px;
+        min-height: 62px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #f3eff7;
+      }
+
+      .tv-tile.t-info { background: linear-gradient(150deg, #273245, #1b2230); }
+      .tv-tile.t-food { background: linear-gradient(150deg, #433227, #261e1a); }
+      .tv-tile.t-spa { background: linear-gradient(150deg, #1f4445, #172a2d); }
+      .tv-tile.t-sport { background: linear-gradient(150deg, #323c29, #1f251b); }
+      .tv-tile.t-sight { background: linear-gradient(150deg, #422b44, #261a29); }
+      .tv-tile.t-offer { background: linear-gradient(150deg, #4b3922, #292017); }
+      .tv-tile.t-media { background: linear-gradient(150deg, #203737, #172325); }
+
+      /* Asymmetric Bento Grid: Personalization */
+      .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .bento-marquee {
+        grid-column: span 12;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1fr 1.05fr;
+        align-items: stretch;
+      }
+
+      .bento-marquee-media {
+        min-height: 290px;
+        position: relative;
+        background: linear-gradient(145deg, var(--panel-2), var(--panel));
+      }
+
+      .bento-marquee-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .bento-marquee-body {
+        padding: 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .bento-card {
+        grid-column: span 4;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .bento-kicker {
+        font-size: 0.78rem;
+        color: var(--gold);
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      .bento-marquee-body h3,
+      .bento-card h3 {
+        font-family: 'Fraunces', serif;
+        font-size: 1.32rem;
+        font-weight: 500;
+        line-height: 1.25;
+        margin-bottom: 10px;
+      }
+
+      .bento-marquee-body p,
+      .bento-card p {
+        font-size: 0.92rem;
+        color: var(--muted);
+        line-height: 1.62;
+      }
+
+      .bento-meta {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        font-size: 0.8rem;
+        color: var(--dim);
+      }
+
+      /* Contact / Presentation Inquiry */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 36px;
+        align-items: start;
+      }
+
+      .contact-points {
+        margin-top: 24px;
+        border-top: 1px solid var(--border);
+      }
+
+      .contact-point {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+
+      .contact-point strong {
+        display: block;
+        color: var(--text);
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+
+      .inquiry-form {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 28px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .field {
+        margin-bottom: 16px;
+      }
+
+      .field label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      .field input,
+      .field textarea {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 11px 13px;
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.92rem;
+        transition: border-color 0.15s ease;
+      }
+
+      .field input:focus,
+      .field textarea:focus {
+        border-color: var(--gold);
+        outline: none;
+      }
+
+      .field textarea {
+        min-height: 96px;
+        resize: vertical;
+      }
+
+      .form-status {
+        min-height: 22px;
+        margin-bottom: 14px;
+        font-size: 0.86rem;
+        line-height: 1.45;
+      }
+
+      .form-status.ok { color: var(--teal); }
+      .form-status.err { color: var(--danger); }
+
+      /* Quiet Footer */
+      .footer {
+        border-top: 1px solid var(--border);
+        padding: 34px 0 42px;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        font-size: 0.86rem;
+        color: var(--muted);
+      }
+
+      .footer-links a {
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .footer-links a:hover { color: var(--gold-bright); }
+
+      .footer-copy {
+        font-size: 0.82rem;
+        color: var(--dim);
+      }
+
+      @media (max-width: 980px) {
+        .hero-grid,
+        .workflow-grid,
+        .demo-stage,
+        .contact-grid,
+        .bento-marquee {
+          grid-template-columns: 1fr;
+        }
+        .bento-card { grid-column: span 12; }
+        .tv-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      @media (max-width: 780px) {
+        .topbar-inner { gap: 16px; min-height: 60px; }
+        .nav { display: none; }
+        .hero { padding: 36px 0 48px; }
+        .section { padding: 52px 0; }
+        .hero-highlights { grid-template-columns: 1fr; gap: 12px; }
+        .form-row { grid-template-columns: 1fr; gap: 0; }
+        .booking-row { grid-template-columns: 52px 1fr; }
+        .booking-state { grid-column: 2; }
       }
     </style>
   </head>
   <body>
-    <main class="wrap">
-      <h1>Bookroom TV</h1>
-      <p class="subtitle">Izaberite panel koji želite da otvorite</p>
-
-      <div class="grid">
-        <a class="card" href="admin/?mode=register" aria-label="Registrujte admin profil">
-          <div class="badge">Admin</div>
-          <h2>Admin panel</h2>
-          <p>Registrujte se ili prijavite korisničkim imenom i PIN-om, pa upravljajte svojim hotelom.</p>
-        </a>
-
-        <a class="card" href="hotel-tv-panel.html" aria-label="Otvorite TV konzolu">
-          <div class="badge">TV</div>
-          <h2>TV konzola</h2>
-          <p>Pregled sadržaja za goste i prikaz aktivnog hotel screensaver/panela.</p>
-        </a>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/">Bookroom TV</a>
+        <nav class="nav" aria-label="Glavna navigacija">
+          <a href="#o-sistemu">O sistemu</a>
+          <a href="#demo-prikaz">Demo prikaz</a>
+          <a href="#personalizacija">Personalizacija</a>
+          <a href="/paneli.html">Paneli</a>
+        </nav>
+        <a class="cta-nav" href="#kontakt">Zatraži prezentaciju</a>
       </div>
-      <button class="install-app" id="installAppButton" type="button" hidden>Instaliraj Bookroom TV</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <div class="kicker">Hotelski TV sistem · Recepcija i soba</div>
+            <h1>Svaki gost zaslužuje sobu koja ga poznaje po imenu.</h1>
+            <p class="hero-lead">
+              Bookroom povezuje hotelske rezervacije sa pametnim TV ekranom u sobi.
+              Čim recepcija unese boravak gosta, televizor u njegovoj sobi prikazuje ličnu dobrodošlicu,
+              datume boravka i kompletnu ponudu hotela na jeziku gosta.
+            </p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#kontakt">Zatraži prezentaciju</a>
+              <a class="link-quiet" href="#demo-prikaz">Pogledaj demo prikaz →</a>
+            </div>
+            <div class="hero-highlights">
+              <div class="hero-highlight">
+                <strong>1 unos</strong>
+                <span>Rezervacija na recepciji</span>
+              </div>
+              <div class="hero-highlight">
+                <strong>4 jezika</strong>
+                <span>HR · DE · EN · IT prevod</span>
+              </div>
+              <div class="hero-highlight">
+                <strong>100% po sobi</strong>
+                <span>Odvojen TV kod za svaki apartman</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="media-frame">
+            <img
+              src="/src/assets/images/hero_hotel_suite_tv_1796386003199.jpg"
+              alt="Luksuzna hotelska soba sa personalizovanim Bookroom TV ekranom dobrodošlice"
+              referrerpolicy="no-referrer"
+            />
+            <div class="media-scrim">
+              <div class="media-caption">
+                <span>Soba 402</span> · Personalizovani doček i ponuda hotela na TV ekranu
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="o-sistemu">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Kako Bookroom povezuje recepciju i hotelsku sobu</h2>
+            <p>
+              Sistem je osmišljen da recepcijskom osoblju ne oduzima dodatno vrijeme,
+              dok gostu pruža osjećaj pažljivo pripremljenog boravka od prvog trenutka.
+            </p>
+          </div>
+
+          <div class="workflow-grid">
+            <div class="step-list">
+              <article class="step-row">
+                <div class="step-num">01</div>
+                <div>
+                  <h3>Unos rezervacije u admin panelu</h3>
+                  <p>
+                    Recepcija upisuje ime i prezime gosta, broj sobe te datume dolaska i odlaska.
+                    Status boravka (<em>U hotelu</em>, <em>Stiže</em> ili <em>Odjavljen</em>) vodi se automatski prema datumu.
+                  </p>
+                </div>
+              </article>
+
+              <article class="step-row">
+                <div class="step-num">02</div>
+                <div>
+                  <h3>Sigurno uparivanje svakog TV uređaja sa sobom</h3>
+                  <p>
+                    Svaka soba ima svoj jedinstveni kod za uparivanje. TV u sobi povlači isključivo podatke
+                    svog hotela i rezervaciju koja je trenutno aktivna za tu konkretnu sobu.
+                  </p>
+                </div>
+              </article>
+
+              <article class="step-row">
+                <div class="step-num">03</div>
+                <div>
+                  <h3>Personalizovan doček čim gost uključi TV</h3>
+                  <p>
+                    Na ekranu gosta dočekuju njegovo ime, tačan period boravka, restorani, wellness ponuda,
+                    preporuke u okolici, TV kanali i radio stanice — bez papirnih brošura.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <div class="media-frame">
+              <img
+                src="/src/assets/images/reception_booking_desk_1796386002363.jpg"
+                alt="Recepcija boutique hotela prilikom prijave gosta u sobu"
+                referrerpolicy="no-referrer"
+              />
+              <div class="media-scrim">
+                <div class="media-caption">
+                  <span>Recepcija</span> · Jednostavna evidencija gostiju bez složene IT obuke
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="demo-prikaz">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="kicker">Vizuelni prikaz sistema · Samo pregled funkcionalnosti</div>
+              <h2>Od unosa rezervacije do personalizovanog TV ekrana</h2>
+            </div>
+            <p>
+              Ispod je prikaz stvarne veze između evidencije rezervacija i ekrana u sobi.
+              Prikaz je isključivo informativan i pokazuje izgled sistema u radu.
+            </p>
+          </div>
+
+          <div class="demo-stage" aria-label="Informativni demo prikaz rezervacija i TV konzole">
+            <div class="demo-panel">
+              <div>
+                <div class="demo-panel-head">
+                  <h3>Admin · Rezervacije gostiju</h3>
+                  <span class="demo-readonly-note">Primjer evidencije</span>
+                </div>
+
+                <div class="booking-rows">
+                  <div class="booking-row is-featured">
+                    <div class="room-box">204</div>
+                    <div>
+                      <div class="booking-guest">Ana Kovač</div>
+                      <div class="booking-dates">14.05.2026 — 18.05.2026</div>
+                    </div>
+                    <div class="booking-state active">U hotelu</div>
+                  </div>
+
+                  <div class="booking-row">
+                    <div class="room-box">301</div>
+                    <div>
+                      <div class="booking-guest">Marko Babić</div>
+                      <div class="booking-dates">19.05.2026 — 22.05.2026</div>
+                    </div>
+                    <div class="booking-state upcoming">Stiže</div>
+                  </div>
+
+                  <div class="booking-row">
+                    <div class="room-box">108</div>
+                    <div>
+                      <div class="booking-guest">Elena Rossi</div>
+                      <div class="booking-dates">10.05.2026 — 13.05.2026</div>
+                    </div>
+                    <div class="booking-state past">Odjavljena</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="demo-flow-note">
+                Aktivna rezervacija za <strong>Sobu 204</strong> automatski šalje ime i datume boravka
+                direktno na TV ekran u toj sobi.
+              </div>
+            </div>
+
+            <div class="tv-bezel" aria-label="Prikaz personalizovanog TV ekrana za sobu 204">
+              <div class="tv-screen">
+                <div class="tv-header">
+                  <div class="tv-hotel-brand">
+                    Hotel Villa Aura
+                    <span>Sarajevo · +387 33 555 210</span>
+                  </div>
+
+                  <div class="tv-guest-line">
+                    Dobrodošli, <strong>Ana Kovač</strong>
+                    <div class="tv-guest-sub">Soba 204 · 14.05. — 18.05.</div>
+                  </div>
+
+                  <div class="tv-lang-time">
+                    <strong>20:42</strong>
+                    <span>HR · DE · EN · IT</span>
+                  </div>
+                </div>
+
+                <div class="tv-welcome-banner">
+                  <small>Personalizovana dobrodošlica za sobu 204</small>
+                  <p>Dobrodošli u Villa Aura — želimo vam ugodan boravak.</p>
+                </div>
+
+                <div class="tv-tiles">
+                  <div class="tv-tile t-info">Hotelske informacije</div>
+                  <div class="tv-tile t-food">Restorani i barovi</div>
+                  <div class="tv-tile t-spa">Wellness &amp; Spa</div>
+                  <div class="tv-tile t-media">TV kanali</div>
+                  <div class="tv-tile t-sport">Sportske aktivnosti</div>
+                  <div class="tv-tile t-sight">Zanimljivosti</div>
+                  <div class="tv-tile t-offer">Posebne ponude</div>
+                  <div class="tv-tile t-media">Radio stanice</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="personalizacija">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Personalizacija svakog gosta bez dodatnog posla</h2>
+            <p>
+              Svaka informacija u sobi prilagođena je trenutnom gostu, njegovom jeziku i ponudi vašeg objekta.
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <article class="bento-marquee">
+              <div class="bento-marquee-media">
+                <img
+                  src="/src/assets/images/hotel_dining_wellness_1796386003044.jpg"
+                  alt="Hotelski wellness bazen i restoran u večernjem ambijentu"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="bento-marquee-body">
+                <div class="bento-kicker">Ponuda hotela na ekranu sobe</div>
+                <h3>Restorani, wellness i izleti uvijek pri ruci</h3>
+                <p>
+                  Umjesto štampanih kataloga u sobama, gosti direktno na televizoru vide radno vrijeme restorana,
+                  wellness tretmane, sportske sadržaje i vaše posebne vikend ponude sa fotografijama.
+                </p>
+                <div class="bento-meta">Brza izmjena sadržaja · Trenutno vidljivo na svim TV uređajima</div>
+              </div>
+            </article>
+
+            <article class="bento-card">
+              <div>
+                <div class="bento-kicker">01 · Ciklus rezervacije</div>
+                <h3>Automatska smjena gosta</h3>
+                <p>
+                  Kada boravak istekne i prijavi se novi gost u istu sobu, TV konzola odmah zamjenjuje pozdrav
+                  novim imenom i datumima bez potrebe za ulaskom osoblja u sobu.
+                </p>
+              </div>
+              <div class="bento-meta">Usklađeno s check-in i check-out datumima</div>
+            </article>
+
+            <article class="bento-card">
+              <div>
+                <div class="bento-kicker">02 · Višejezični gosti</div>
+                <h3>Jedan unos, četiri jezika</h3>
+                <p>
+                  Sadržaj unosite jednom, a sistem ga priprema na hrvatskom/bosanskom, njemačkom, engleskom
+                  i italijanskom jeziku kako bi svaki gost čitao na svom jeziku.
+                </p>
+              </div>
+              <div class="bento-meta">HR · DE · EN · IT na svakom ekranu</div>
+            </article>
+
+            <article class="bento-card">
+              <div>
+                <div class="bento-kicker">03 · Sigurnost podataka</div>
+                <h3>Izolovana soba i hotel</h3>
+                <p>
+                  Svaki hotel upravlja isključivo svojom bazom rezervacija i soba, dok svaki televizor prima
+                  podatke samo putem svog jedinstvenog koda za uparivanje.
+                </p>
+              </div>
+              <div class="bento-meta">Android TV aplikacija · Web konzola</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="kontakt">
+        <div class="wrap contact-grid">
+          <div>
+            <div class="kicker">Zatražite prezentaciju</div>
+            <h2 style="font-family:'Fraunces', serif; font-size:clamp(1.7rem, 2.8vw, 2.35rem); font-weight:500; line-height:1.18; text-wrap:balance; margin-bottom:14px;">
+              Uvedite Bookroom TV u svoj hotel
+            </h2>
+            <p style="color:var(--muted); font-size:0.96rem;">
+              Ostavite osnovne podatke o vašem hotelu. Pripremićemo kratku prezentaciju sistema
+              i pokazati kako rezervacije i personalizacija soba rade na vašim televizorima.
+            </p>
+
+            <div class="contact-points">
+              <div class="contact-point">
+                <strong>Prikaz toka rezervacije uživo</strong>
+                Demonstracija unosa gosta na recepciji i trenutne promjene na TV ekranu u sobi.
+              </div>
+              <div class="contact-point">
+                <strong>Prilagođeno vašem brendu</strong>
+                Prikaz naziva hotela, pozdravne poruke, restorana, wellnessa i TV kanala.
+              </div>
+              <div class="contact-point">
+                <strong>Jednostavno uvođenje po sobama</strong>
+                Radi na Android TV uređajima i modernim hotelskim ekranima bez dodatnih servera.
+              </div>
+            </div>
+          </div>
+
+          <form class="inquiry-form" id="inquiryForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="inqName">Ime i prezime *</label>
+                <input id="inqName" name="fullName" type="text" autocomplete="name" required placeholder="npr. Haris Hodžić" />
+              </div>
+              <div class="field">
+                <label for="inqHotel">Naziv hotela *</label>
+                <input id="inqHotel" name="hotelName" type="text" autocomplete="organization" required placeholder="npr. Hotel Panorama" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="inqEmail">Email adresa *</label>
+                <input id="inqEmail" name="email" type="email" autocomplete="email" required placeholder="ime@hotel.ba" />
+              </div>
+              <div class="field">
+                <label for="inqRooms">Broj soba ili telefon</label>
+                <input id="inqRooms" name="roomsOrPhone" type="text" placeholder="npr. 35 soba / +387 61 ..." />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inqMessage">Poruka ili napomena</label>
+              <textarea id="inqMessage" name="message" maxlength="1800" placeholder="Napišite kada vam odgovara prezentacija ili koje TV uređaje koristite..."></textarea>
+            </div>
+
+            <div class="form-status" id="inquiryStatus" role="status" aria-live="polite"></div>
+            <button class="btn-primary" id="inquirySubmit" type="submit" style="width:100%;">
+              Pošalji upit za prezentaciju
+            </button>
+          </form>
+        </div>
+      </section>
     </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="/">Bookroom TV</a>
+        <div class="footer-links">
+          <a href="#o-sistemu">O sistemu</a>
+          <a href="#demo-prikaz">Demo prikaz</a>
+          <a href="#personalizacija">Personalizacija</a>
+          <a href="#kontakt">Kontakt</a>
+          <a href="/paneli.html">Admin i TV paneli</a>
+        </div>
+        <div class="footer-copy">© 2026 Bookroom TV</div>
+      </div>
+    </footer>
+
+    <script type="module">
+      import { submitDemoInquiry } from './admin/src/lib/adminStorage.js';
+
+      const form = document.getElementById('inquiryForm');
+      const statusEl = document.getElementById('inquiryStatus');
+      const submitBtn = document.getElementById('inquirySubmit');
+
+      function setFormStatus(text, kind) {
+        statusEl.textContent = text;
+        statusEl.className = `form-status${kind ? ` ${kind}` : ''}`;
+      }
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        setFormStatus('', '');
+
+        const fullName = document.getElementById('inqName').value.trim();
+        const hotelName = document.getElementById('inqHotel').value.trim();
+        const email = document.getElementById('inqEmail').value.trim();
+        const roomsOrPhone = document.getElementById('inqRooms').value.trim();
+        const message = document.getElementById('inqMessage').value.trim();
+
+        if (fullName.length < 2) {
+          setFormStatus('Unesite ime i prezime (najmanje 2 znaka).', 'err');
+          document.getElementById('inqName').focus();
+          return;
+        }
+        if (hotelName.length < 2) {
+          setFormStatus('Unesite naziv vašeg hotela.', 'err');
+          document.getElementById('inqHotel').focus();
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setFormStatus('Unesite ispravnu email adresu.', 'err');
+          document.getElementById('inqEmail').focus();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Slanje upita…';
+        try {
+          await submitDemoInquiry({ fullName, hotelName, email, roomsOrPhone, message });
+          form.reset();
+          setFormStatus('Hvala! Vaš upit za prezentaciju je uspješno zaprimljen.', 'ok');
+        } catch (error) {
+          setFormStatus(error?.message || 'Došlo je do greške prilikom slanja upita.', 'err');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Pošalji upit za prezentaciju';
+        }
+      });
+    </script>
     <script src="/pwa-register.js"></script>
   </body>
 </html>
